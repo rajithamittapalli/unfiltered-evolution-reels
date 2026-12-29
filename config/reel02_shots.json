@@ -192,12 +192,21 @@
    },
    "focus": 3.2,
    "hud": [],
-   "label": {
-    "text": "Day 1",
-    "y": 1180
-   },
+   "label": null,
    "transition_in": "cut",
-   "clip_t0": 0.3
+   "clip_t0": 0.3,
+   "caption": {
+    "y": 360,
+    "lines": [
+     [
+      [
+       "Day 1",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "size": 84
+   }
   },
   {
    "id": "S05",
@@ -357,11 +366,11 @@
      "kind": "steps",
      "value": 2480,
      "count_from": 0,
-     "w": 600,
+     "w": 520,
      "in_s": 17.5,
      "scr": [
       540,
-      720
+      1060
      ]
     }
    ],

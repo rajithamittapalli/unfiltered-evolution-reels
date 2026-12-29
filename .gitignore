@@ -15,3 +15,6 @@ audio/reference/rajitha_voice_sample.mp3
 #   (Mixamo models may be used in renders but not redistributed as files)
 assets/3d/
 assets/characters/
+
+# Intermediate audio mix (rebuilt by scenes/reel02/mix_audio.py)
+audio/reel02_mix.wav

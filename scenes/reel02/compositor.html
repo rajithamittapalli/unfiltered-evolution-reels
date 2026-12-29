@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Baloo Tammudu 2';font-weight:800;src:url(/node_modules/@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-telugu-800-normal.woff2) format('woff2');}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script>
+// Reel 02 compositor: the hero stills (same girl as Reel 01) in motion, cut to the voiceover,
+// with holo fitness panels, captions and the spoken-word subtitle (STYLE.md section 5).
+// window.init() loads everything; window.renderFrame(f) draws frame f (30 fps).
+const W = 1080, H = 1920, FPS = 30, GOLD = '#CEA56D', ROSE = '#A6596B', LAV = '#A46E94', INK = '#150F10';
+const out = document.getElementById('out'), o2 = out.getContext('2d'); o2.imageSmoothingQuality = 'high';
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = p => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p); };
+const easeOut = p => 1 - Math.pow(1 - clamp(p, 0, 1), 3);
+const backOut = (p, s = 1.4) => { p = clamp(p, 0, 1) - 1; return 1 + (s + 1) * p * p * p + s * p * p; };
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function font(sz) { return `800 ${sz}px Poppins, "Baloo Tammudu 2"`; }
+let CFG, MOT, WORDS, IMGS = {}, PANELS = {}, CHUNKS = [];
+
+// ---- holo panels: same drawing code as scenes/reel02/scene.html ----
+function drawPanel(h, t) {
+  const g = h.g, cw = 640, ch = 400, s = h.spec; g.clearRect(0, 0, cw, ch);
+  g.save(); g.shadowColor = s.color || GOLD; g.shadowBlur = 28; g.strokeStyle = s.color || GOLD; g.lineWidth = 6;
+  const bg = g.createLinearGradient(0, 0, 0, ch); bg.addColorStop(0, 'rgba(21,15,16,0.72)'); bg.addColorStop(1, 'rgba(21,15,16,0.48)');
+  rr(g, 18, 18, cw - 36, ch - 36, 44); g.fillStyle = bg; g.fill(); g.stroke(); g.restore();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; const k = clamp((t - s.in_s) / 1.0, 0, 1);
+  if (s.kind === 'badge') { g.fillStyle = s.color || GOLD; g.font = font(s.text.length > 7 ? 104 : 150); g.fillText(s.text, cw / 2, ch / 2 + 8); }
+  if (s.kind === 'steps') { const v = Math.round((s.count_from ?? s.value) + (s.value - (s.count_from ?? s.value)) * smooth(k));
+    g.fillStyle = GOLD; for (const [x, y, r] of [[120, 175, 0.3], [165, 225, -0.3]]) { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.ellipse(0, 0, 22, 38, 0, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = '#FFFFFF'; g.font = font(130); g.fillText(v.toLocaleString('en-IN'), 390, 185); g.fillStyle = GOLD; g.font = font(52); g.fillText('steps today', 390, 300); }
+  if (s.kind === 'heart') { const c = s.color || ROSE, beat = 1 + 0.12 * Math.max(0, Math.sin(t * Math.PI * 2 * (s.value / 60)));
+    g.save(); g.translate(140, 190); g.scale(beat, beat); g.fillStyle = c; g.beginPath(); g.moveTo(0, 55); g.bezierCurveTo(-110, -10, -60, -95, 0, -40); g.bezierCurveTo(60, -95, 110, -10, 0, 55); g.fill(); g.restore();
+    g.fillStyle = '#FFFFFF'; g.font = font(150); g.fillText(String(s.value), 410, 175); g.fillStyle = c; g.font = font(52); g.fillText('BPM', 410, 290);
+    g.strokeStyle = c; g.lineWidth = 6; g.beginPath(); for (let x = 60; x < 600; x += 4) { const ph = ((x - t * 260) % 160 + 160) % 160; const y = 345 - (ph > 60 && ph < 72 ? -38 : ph > 72 && ph < 80 ? 22 : 0); x === 60 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
+  if (s.kind === 'timer') { g.lineWidth = 22; g.strokeStyle = 'rgba(206,165,109,0.25)'; g.beginPath(); g.arc(175, 200, 115, 0, 7); g.stroke();
+    g.strokeStyle = GOLD; g.lineCap = 'round'; g.beginPath(); g.arc(175, 200, 115, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.15 + 0.85 * smooth(k))); g.stroke();
+    g.fillStyle = '#FFFFFF'; g.font = font(64); g.fillText(s.value, 175, 205); g.font = font(70); g.fillText('20 min', 460, 170); g.fillStyle = GOLD; g.font = font(50); g.fillText('every day', 460, 255); }
+  if (s.kind === 'chart') { const p = (s.progress ?? 1) * smooth(k), x0 = 80, x1 = 580, y0 = 110, y1 = 300; g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x0, y0 + i * 63); g.lineTo(x1, y0 + i * 63); g.stroke(); }
+    const kg = u => 82 - 32 * (1 - Math.pow(1 - u, 1.6)), Y = v => y0 + (82 - v) / 32 * (y1 - y0);
+    g.strokeStyle = GOLD; g.lineWidth = 9; g.lineJoin = 'round'; g.shadowColor = GOLD; g.shadowBlur = 16; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const u = i / 60 * p; const x = x0 + (x1 - x0) * u, y = Y(kg(u)) + Math.sin(i * 1.7) * 4; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.shadowBlur = 0;
+    const ex = x0 + (x1 - x0) * p, ey = Y(kg(p)); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(ex, ey, 13, 0, 7); g.fill();
+    g.textAlign = 'left'; g.font = font(46); g.fillStyle = '#FFFFFF'; g.fillText('82 kg', 70, 62); g.textAlign = 'right'; g.fillStyle = GOLD; g.fillText(Math.round(kg(p)) + ' kg', 590, 62);
+    g.textAlign = 'center'; g.font = font(34); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText('progress · 365 days', 330, 352); }
+  if (s.kind === 'diet') { const rows = [['ఇంటి భోజనం', '✓', '#9BC48A'], ['sugar', '↓', ROSE], ['నీళ్లు', '↑', '#8FC3E8']];
+    rows.forEach(([a, b, c], i) => { const y = 105 + i * 100; g.textAlign = 'left'; g.fillStyle = '#FFFFFF'; g.font = font(62); g.fillText(a, 80, y + 6); g.textAlign = 'center'; g.fillStyle = c; g.font = `800 80px Poppins, "DejaVu Sans", sans-serif`; g.fillText(b, 545, y); }); }
+  if (s.kind === 'calendar') { const n = 35, f = Math.round(n * (s.fill ?? 1) * smooth(k)); g.font = font(44); g.fillStyle = '#FFFFFF'; g.fillText('Day streak', cw / 2, 62);
+    for (let i = 0; i < n; i++) { const x = 92 + (i % 7) * 76, y = 110 + Math.floor(i / 7) * 52; g.fillStyle = i < f ? GOLD : 'rgba(255,255,255,0.15)'; rr(g, x - 28, y, 56, 40, 10); g.fill();
+      if (i < f) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 12, y + 20); g.lineTo(x - 3, y + 30); g.lineTo(x + 14, y + 10); g.stroke(); } } }
+  h.tex.needsUpdate = true;
+}
+
+function panel(spec, key, t) {
+  if (!PANELS[key]) { const c = document.createElement('canvas'); c.width = 640; c.height = 400; PANELS[key] = { g: c.getContext('2d'), c, tex: {}, spec }; }
+  const h = PANELS[key]; h.spec = spec; drawPanel(h, t);
+  const k = backOut((t - spec.in_s) / 0.27), a = clamp((t - spec.in_s) / 0.13, 0, 1); if (a <= 0) return;
+  const w = spec.w * k, hh = w * 400 / 640, y = spec.scr[1] + Math.sin(t * 1.6) * 4;
+  o2.save(); o2.globalAlpha = a; o2.drawImage(h.c, spec.scr[0] - w / 2, y - hh / 2, w, hh); o2.restore();
+}
+
+// ---- stills in motion ----
+function drawStill(shot, lt, alpha = 1) {
+  const m = MOT.shots[shot.id], im = IMGS[m.image], n = shot.t1 - shot.t0, e = smooth(lt / n);
+  const push = (shot.cam && shot.cam.push) || 0.04, cover = Math.max(W / im.width, H / im.height);
+  let scale = cover * m.zoom * (1 + push * e);
+  if (lt < 0.2 && shot.id !== 'S01') scale *= 1 + 0.035 * (1 - easeOut(lt / 0.2));          // pop on the cut
+  let fx = m.focus[0] * im.width, fy = m.focus[1] * im.height;
+  let dx = W / 2 - fx * scale + m.pan[0] * W * e, dy = H / 2 - fy * scale + m.pan[1] * H * e;
+  if (m.fx.includes('beat_bounce')) dy -= 9 * Math.abs(Math.sin(Math.PI * (shot.t0 + lt - CFG.meta.first_beat_s) / CFG.meta.beat_s));
+  const dw = im.width * scale, dh = im.height * scale; dx = clamp(dx, W - dw, 0); dy = clamp(dy, H - dh, 0);
+  o2.globalAlpha = alpha; o2.drawImage(im, dx, dy, dw, dh); o2.globalAlpha = 1;
+  const t = shot.t0 + lt;
+  if (m.fx.includes('sun_glow')) glow(W * 0.55, H * 0.16, 560, `rgba(255,197,143,${0.22 + 0.06 * Math.sin(t * 3)})`);
+  if (m.fx.includes('phone_glow')) glow(W * 0.8, H * 0.45, 380, `rgba(201,182,255,${0.18 + 0.05 * Math.sin(t * 5)})`);
+  if (m.fx.includes('sparkles')) sparkles(t);
+}
+function glow(x, y, r, c) { const g = o2.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c); g.addColorStop(1, 'rgba(0,0,0,0)'); o2.save(); o2.globalCompositeOperation = 'screen'; o2.fillStyle = g; o2.fillRect(0, 0, W, H); o2.restore(); }
+function sparkles(t) {
+  let s = 7; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; o2.save(); o2.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 60; i++) { const a = r() * 6.283 + t * (0.5 + r()), rad = 200 + r() * 320, x = W * 0.62 + Math.cos(a) * rad * 0.75, y = H * 0.5 + Math.sin(a) * rad * 0.4 - ((t * (40 + r() * 80)) % 500);
+    const tw = 0.5 + 0.5 * Math.sin(t * 9 + i), sz = 10 + r() * 16, g = o2.createRadialGradient(x, y, 0, x, y, sz);
+    g.addColorStop(0, `rgba(255,236,190,${0.9 * tw})`); g.addColorStop(0.35, `rgba(206,165,109,${0.5 * tw})`); g.addColorStop(1, 'rgba(206,165,109,0)'); o2.fillStyle = g; o2.fillRect(x - sz, y - sz, sz * 2, sz * 2); }
+  o2.restore();
+}
+function vignette(k) { const g = o2.createRadialGradient(W / 2, H * 0.45, H * 0.32, W / 2, H * 0.45, H * 0.78); g.addColorStop(0, 'rgba(21,15,16,0)'); g.addColorStop(1, `rgba(21,15,16,${k})`); o2.fillStyle = g; o2.fillRect(0, 0, W, H); }
+
+// ---- text ----
+function textLine(parts, size, y, scale = 1, alpha = 1) {
+  if (alpha <= 0) return; o2.save(); o2.font = font(size); o2.textBaseline = 'middle'; const ws = parts.map(p => o2.measureText(p[0]).width), tw = ws.reduce((a, b) => a + b, 0);
+  o2.translate(W / 2, y); o2.scale(scale, scale); o2.globalAlpha = alpha; let x = -tw / 2;
+  parts.forEach((p, i) => { o2.lineJoin = 'round'; o2.lineWidth = 12; o2.strokeStyle = INK; o2.shadowColor = 'rgba(21,15,16,0.55)'; o2.shadowBlur = 12; o2.shadowOffsetY = 4;
+    o2.strokeText(p[0], x, 0); o2.shadowColor = 'transparent'; o2.fillStyle = p[1]; o2.fillText(p[0], x, 0); x += ws[i]; }); o2.restore();
+}
+function buildChunks() { let cur = null;
+  for (const w of WORDS.words) { if (!cur || cur.para !== w.para || (cur.text + ' ' + w.word).length > 24) { cur = { para: w.para, words: [], text: '' }; CHUNKS.push(cur); }
+    cur.words.push(w); cur.text = cur.words.map(x => x.word).join(' '); }
+  for (const c of CHUNKS) { c.start = c.words[0].start; c.end = c.words[c.words.length - 1].end; } }
+function subtitle(t) {
+  const i = CHUNKS.findIndex((c, i) => t >= c.start - 0.08 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.08, c.end + 0.6) : c.end + 0.6)); if (i < 0) return;
+  const c = CHUNKS[i], parts = c.words.map((w, j) => [w.word + (j < c.words.length - 1 ? ' ' : ''), t >= w.start - 0.03 && t < (c.words[j + 1]?.start ?? w.end + 0.3) ? GOLD : '#FFFFFF']);
+  const a = Math.min(clamp((t - c.start + 0.08) / 0.1, 0, 1), 1); textLine(parts, 54, 1330, 1, a);
+}
+function captions(shot, t) {
+  const lt = t - shot.t0, n = shot.t1 - shot.t0, a = Math.min(clamp((lt - 0.2) / 0.133, 0, 1), clamp((n - 0.2 - lt) / 0.2, 0, 1)), sc = 0.85 + 0.15 * backOut((lt - 0.2) / 0.267);
+  if (shot.caption) shot.caption.lines.forEach((ln, i) => textLine(ln, shot.caption.size, shot.caption.y + i * shot.caption.size * 1.15, sc, a));
+  if (shot.label) textLine([[shot.label.text, '#FFFFFF']], 60, shot.label.y, sc, a);
+}
+
+window.init = async () => {
+  [CFG, MOT, WORDS] = await Promise.all(['/config/reel02_shots.json', '/config/reel02_motion.json', '/audio/word_timings.json'].map(u => fetch(u).then(r => r.json())));
+  buildChunks();
+  const files = [...new Set(Object.values(MOT.shots).map(m => m.image))];
+  await Promise.all(files.map(f => new Promise((ok, bad) => { const im = new Image(); im.onload = () => ok(IMGS[f] = im); im.onerror = () => bad(new Error('missing ' + f)); im.src = '/' + f; })));
+  await document.fonts.load('800 72px Poppins'); await document.fonts.load('800 72px "Baloo Tammudu 2"', 'తెలుగు');
+  return { frames: Math.round(CFG.meta.total_s * FPS), shots: CFG.shots.length, images: files.length };
+};
+window.renderFrame = f => {
+  const t = f / FPS, S = CFG.shots, i = Math.max(0, S.findIndex(s => t >= s.t0 && t < s.t1)), shot = i >= 0 && t < S[S.length - 1].t1 ? S[i] : S[S.length - 1], lt = t - shot.t0, n = shot.t1 - shot.t0;
+  o2.fillStyle = '#000'; o2.fillRect(0, 0, W, H); drawStill(shot, lt);
+  const day1 = shot.mood === 'day1'; if (day1) { o2.fillStyle = 'rgba(20,24,40,0.18)'; o2.fillRect(0, 0, W, H); }   // cooler, darker low moment
+  vignette(0.26);
+  (shot.hud || []).forEach((spec, k) => panel(spec, shot.id + ':' + k, t));
+  if (shot.id === 'END') {                                       // end card: dim to Y <= 60, handle + CTA
+    const a = clamp(lt / 0.4, 0, 1); o2.fillStyle = `rgba(21,15,16,${0.72 * a})`; o2.fillRect(0, 0, W, H);
+    textLine([['@theunfilteredevolution', '#FFFFFF']], 46, 960, 1, a); textLine([['Comment ', '#FFFFFF'], ['"DANCE"', GOLD]], 64, 1070, 0.85 + 0.15 * backOut((lt - 0.2) / 0.27), clamp((lt - 0.2) / 0.13, 0, 1));
+    textLine([['playlist పంపిస్తా!', GOLD]], 50, 1160, 1, clamp((lt - 0.5) / 0.2, 0, 1));
+  } else { captions(shot, t); subtitle(t); }
+  // 12-frame dip to dark at the turning point (out of the shot marked transition_out: dip)
+  const prev = S[i - 1];
+  if (shot.transition_out === 'dip' && n - lt < 0.2) { o2.fillStyle = `rgba(0,0,0,${1 - (n - lt) / 0.2})`; o2.fillRect(0, 0, W, H); }
+  if (prev && prev.transition_out === 'dip' && lt < 0.2) { o2.fillStyle = `rgba(0,0,0,${1 - lt / 0.2})`; o2.fillRect(0, 0, W, H); }
+  return shot.id;
+};
+</script></body></html>
