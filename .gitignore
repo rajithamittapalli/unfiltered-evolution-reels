@@ -18,3 +18,4 @@ assets/characters/
 
 # Intermediate audio mix (rebuilt by scenes/reel02/mix_audio.py)
 audio/reel02_mix.wav
+audio/reel01_mix.wav

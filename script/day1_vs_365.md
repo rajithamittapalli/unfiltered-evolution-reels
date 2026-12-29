@@ -1,5 +1,5 @@
 # Reel 01: "Day 1 vs Day 365"
-**Page:** @theunfilteredevolution · **Format:** 1080×1920, 30 fps · **Length:** 23.2 s (696 frames) = 19.2 s story + 4.0 s end card
+**Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** 23.2 s (696 frames) = 19.2 s story + 4.0 s end card
 **Rules:** `config/STYLE.md` (approved) · **Shot data for rendering:** `script/day1_vs_365.shots.json`
 **Music grid:** 125 BPM, 1 beat = 0.48 s = 14.4 frames. Every cut sits exactly on a beat.
 
@@ -61,9 +61,9 @@ A girl who is ashamed of her reflection on Day 1 chooses herself every morning. 
 ## Instagram caption (to paste when posting)
 > 82 kg → 50 kg. Day 1 → Day 365. 🦋
 > No shortcuts. No magic. Just me, choosing me, every single morning.
-> If today is your Day 1, comment **"DAY 1"** 👇 and I'll cheer for you. 🤍
+> ఇలాంటి transformation videos కోసం Follow చెయ్యి 💜 Save చేసుకో, Day 1 నుంచి మొదలుపెట్టు!
 >
-> #transformation #weightlossjourney #glowup #day1 #3danimation #aivideo #motivation #telugu #theunfilteredevolution
+> #transformation #weightlossjourney #glowup #telugureels #fitnessmotivation
 
 ---
 
@@ -71,3 +71,12 @@ A girl who is ashamed of her reflection on Day 1 chooses herself every morning. 
 1. **The hero character model.** Code alone can't draw a Pixar-quality person. The options are a free CC0 or CC-BY stylized 3D character (glTF) placed in `assets/`, or a simpler stylized character built from shapes in code.
 2. **Music source.** You can supply a royalty-free 125 BPM track, or I can generate one (for example with ElevenLabs music, which costs credits).
 3. **Text language.** Lines in English (as written), Telugu, or both.
+
+## As built (no new AI images)
+The emerald-saree stills (S11, S12) still need credits, so the finished reel uses her existing stills:
+- S09 is a face close-up from the measuring-tape still.
+- S11 (reveal) is the slim side check at the Day 1 mirror, with a flash and sparkles.
+- S12 is a close-up from the same still.
+- The end card shows the handle and "Follow చెయ్యి".
+- The music is Reel 02's instrumental sped up to 125 BPM, mixed by `scenes/reel01/mix_audio.py`.
+- Output: `final/reel01_day1_vs_365.mp4` (23.2 s).

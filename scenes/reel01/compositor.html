@@ -2,6 +2,7 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Baloo Tammudu 2';font-weight:800;src:url(/node_modules/@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-telugu-800-normal.woff2) format('woff2');}
 html,body{margin:0;background:#000}canvas{display:block}
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -27,7 +28,7 @@ window.init = async () => {
   await Promise.all(SHOTS.map(s => new Promise((ok, bad) => {
     const im = new Image(); im.onload = () => ok(IMGS[s.id] = im); im.onerror = bad;
     im.src = '/' + motion.image_dir + '/' + motion.shots[s.id].image; })));
-  await document.fonts.load('800 72px Poppins');
+  await document.fonts.load('800 72px Poppins'); await document.fonts.load('800 72px "Baloo Tammudu 2"', 'తెలుగు');
   return { shots: SHOTS.map(s => s.id), last_frame: SHOTS[SHOTS.length - 1].end_f };
 };
 
@@ -36,11 +37,11 @@ function drawShot(s, lf, alpha = 1) {
   const m = MOTION.shots[s.id], im = IMGS[s.id], n = s.frames, T = MOTION.transitions;
   const e = smooth(lf / (n - 1));
   const cover = Math.max(W / im.width, H / im.height);
-  let scale = cover * (1 + (s.push_in_pct / 100) * e);
+  let scale = cover * (m.zoom || 1) * (1 + ((s.push_in_pct || 0) / 100) * e);
   if (m.in === 'cut_pop') scale *= 1 + (T.pop_scale - 1) * (1 - easeOut(lf / T.pop_frames));
   // keep the focus point fixed on screen while zooming, plus a slow pan
   const fx = m.focus[0] * im.width, fy = m.focus[1] * im.height;
-  const sx = W / 2 + (m.focus[0] - 0.5) * im.width * cover, sy = H / 2 + (m.focus[1] - 0.5) * im.height * cover;
+  const z = m.zoom || 1, sx = W / 2 + (m.focus[0] - 0.5) * im.width * cover / z, sy = H / 2 + (m.focus[1] - 0.5) * im.height * cover / z;
   let dx = sx - fx * scale + m.pan[0] * W * e, dy = sy - fy * scale + m.pan[1] * H * e;
   if (m.fx.includes('beat_bounce')) dy -= 10 * Math.abs(Math.sin(Math.PI * (s.start_s + lf / FPS) / BEAT));
   const dw = im.width * scale, dh = im.height * scale;
@@ -74,7 +75,7 @@ function vignette() {
 // Caption: parts = [[text, color], ...], centred at y; pop-in scale/opacity.
 function caption(parts, size, y, scale, alpha) {
   if (alpha <= 0) return;
-  const L = MOTION.look; ctx.save(); ctx.font = `${L.weight} ${size}px ${L.font}`; ctx.textBaseline = 'middle';
+  const L = MOTION.look; ctx.save(); ctx.font = `${L.weight} ${size}px ${L.font}, "Baloo Tammudu 2"`; ctx.textBaseline = 'middle';
   const widths = parts.map(p => ctx.measureText(p[0]).width), total = widths.reduce((a, b) => a + b, 0);
   ctx.translate(W / 2, y); ctx.scale(scale, scale); ctx.globalAlpha = alpha;
   let x = -total / 2;
@@ -101,14 +102,23 @@ window.renderFrame = (f) => {
     drawShot(prev, prev.frames + lf); drawShot(s, lf, (lf + half) / T.dissolve_frames);
   } else if (next && MOTION.shots[next.id].in === 'dissolve' && s.frames - lf <= half) {   // first half
     const k = s.frames - lf; drawShot(s, lf); drawShot(next, -k, (half - k) / T.dissolve_frames);
-  } else drawShot(s, lf);
+  } else if (m.in === 'hold') { drawShot(prev, prev.frames - 1); }   // end card: freeze the last story frame
+  else drawShot(s, lf);
+  if (m.fx.includes('flash') && lf < 8) { ctx.fillStyle = `rgba(255,240,214,${0.55 * (1 - lf / 8)})`; ctx.fillRect(0, 0, W, H); }   // reveal flash on the downbeat
   // dip-to-dark: S04's last 4 frames darken, S05 rises from black over 12 frames
   if (next && MOTION.shots[next.id].in === 'dip' && s.frames - lf <= 4) { ctx.fillStyle = `rgba(0,0,0,${1 - (s.frames - lf) / 4})`; ctx.fillRect(0, 0, W, H); }
   if (m.in === 'dip' && lf < T.dip_frames) { ctx.fillStyle = `rgba(0,0,0,${1 - lf / T.dip_frames})`; ctx.fillRect(0, 0, W, H); }
   vignette();
   const X = MOTION.text;
   if (s.id === X.hook.shot) { const t = textTiming(lf, s.frames); caption(X.hook.parts, X.hook.size, X.hook.y, t.scale, t.alpha); }
-  X.labels.filter(l => l.shot === s.id).forEach(l => { const t = textTiming(lf, s.frames); caption([[l.text, '#FFFFFF']], l.size, l.y, t.scale, t.alpha); });
+  X.labels.filter(l => l.shot === s.id).forEach(l => { const t = textTiming(lf, s.frames, l.in_at ?? 6); caption(l.parts, l.size, l.y, t.scale, t.alpha); });
+  if (X.closing && s.id === X.closing.shot) { const t = textTiming(lf, s.frames + 6); caption(X.closing.parts, X.closing.size, X.closing.y, t.scale, t.alpha); }
+  if (s.id === 'END') {                                    // end card: dim to luma <= 60, handle + follow CTA
+    const E = X.end_card, a = clamp(lf / 12, 0, 1); ctx.fillStyle = `rgba(21,15,16,${E.dim * a})`; ctx.fillRect(0, 0, W, H);
+    caption([[E.handle, '#FFFFFF']], E.handle_size, 900, 1, a);
+    const t = textTiming(lf, 1e9, 8); caption(E.cta, E.cta_size, 1010, t.scale, t.alpha);
+    caption([[E.sub, '#CEA56D']], E.sub_size, 1110, 1, clamp((lf - 16) / 8, 0, 1));
+  }
   const C = X.day_counter, a = SHOTS.find(z => z.id === C.from_shot), b = SHOTS.find(z => z.id === C.to_shot);
   if (a && b && f >= a.start_f + 2 && f < b.end_f) {
     const p = (f - a.start_f) / (b.end_f - a.start_f), day = Math.round(C.start_day + (C.end_day - C.start_day) * p);
