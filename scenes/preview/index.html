@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const W=1080,H=1920, P=new URLSearchParams(location.search);
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); r.setSize(W,H); r.setPixelRatio(1);
+r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05; r.outputColorSpace=THREE.SRGBColorSpace;
+r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
+const s=new THREE.Scene(); s.background=new THREE.Color('#AE7C68');
+// room: back wall, floor, side wall
+const mat=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9});
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(8,5),mat('#C49A86')); wall.position.set(0,2.5,-1.2); wall.receiveShadow=true; s.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,8),mat('#5C433D')); floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; s.add(floor);
+// gold arch mirror frame behind-left
+const gold=new THREE.MeshStandardMaterial({color:'#CEA56D',metalness:.85,roughness:.3});
+const arch=new THREE.Group(); const side=new THREE.BoxGeometry(.07,1.5,.06);
+const L=new THREE.Mesh(side,gold); L.position.set(-.42,.95,0); const R=L.clone(); R.position.x=.42;
+const top=new THREE.Mesh(new THREE.TorusGeometry(.42,.035,12,48,Math.PI),gold); top.position.y=1.7;
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(.8,1.55),new THREE.MeshStandardMaterial({color:'#E9D7CC',metalness:.9,roughness:.08}));
+glass.position.set(0,.95,-.01); arch.add(L,R,top,glass); arch.position.set(-.75,.1,-1.1); s.add(arch);
+// lamp practical
+const lamp=new THREE.PointLight('#FFB46B',6,3,2); lamp.position.set(.95,1.25,-.9); s.add(lamp);
+const shade=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,.22,24,1,true),new THREE.MeshStandardMaterial({color:'#FFE2B8',emissive:'#FFC58F',emissiveIntensity:1.4,side:THREE.DoubleSide}));
+shade.position.copy(lamp.position); s.add(shade);
+// STYLE.md lights
+s.add(new THREE.HemisphereLight('#F4E3D3','#5C433D',.3));
+const key=new THREE.DirectionalLight('#FFC58F',2.2); key.position.set(-2.2,2.6,2.2); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=6; s.add(key);
+const fill=new THREE.DirectionalLight('#DDE6FF',.75); fill.position.set(2.5,1.6,2); s.add(fill);
+const rim=new THREE.DirectionalLight('#FFB46B',1.6); rim.position.set(1.2,2.8,-2.5); s.add(rim);
+const cam=new THREE.PerspectiveCamera(45,W/H,.05,50);
+const ld=new GLTFLoader(); const load=u=>new Promise((a,b)=>ld.load(u,a,undefined,b));
+const UBC=P.get('model')!=='mannequin';
+const [hero,lib,hair]=await Promise.all([load(UBC?'/assets/characters/ubc_female/female.gltf':'/assets/characters/Mannequin_F.glb'),
+  load('/assets/characters/UAL1_animations.glb'), UBC?load('/assets/characters/ubc_female/hair_female.gltf'):null]);
+const h=hero.scene; h.traverse(o=>{ if(o.isMesh){o.castShadow=true; o.frustumCulled=false;
+  if(!UBC){o.material=o.material.clone(); if(o.material.name==='M_Main'){o.material.color.set('#A46E94'); o.material.roughness=.55;} else {o.material.color.set('#A6596B');}}}});
+s.add(h); h.updateMatrixWorld(true);
+if(hair){ const head=h.getObjectByName('Head'); const hs=hair.scene; hs.traverse(o=>{if(o.isMesh){o.castShadow=true;}});
+  const inv=head.matrixWorld.clone().invert(); hs.applyMatrix4(inv); head.add(hs); }
+const clip=lib.animations.find(a=>a.name===(P.get('clip')||'Idle_Tired_Loop'));
+const mix=new THREE.AnimationMixer(h); mix.clipAction(clip).play(); mix.update(+(P.get('t')||0.6));
+const box=new THREE.Box3().setFromObject(h); const ht=box.max.y-box.min.y;
+const eye=ht*0.86, d=+(P.get('d')||2.6); cam.fov=+(P.get('fov')||40); cam.updateProjectionMatrix(); cam.position.set(0.15, eye, d); cam.lookAt(0, ht*0.55, 0);
+r.render(s,cam); window.__info={height:ht.toFixed(2),clip:clip&&clip.name}; window.__done=true;
+</script></body></html>

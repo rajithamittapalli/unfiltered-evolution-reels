@@ -1,0 +1,292 @@
+{
+ "meta": {
+  "title": "Day 1 vs Day 365",
+  "account": "@theunfilteredevolution",
+  "resolution": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "bpm": 125,
+  "beat_s": 0.48,
+  "story_s": 19.2,
+  "total_s": 23.2,
+  "total_frames": 696,
+  "reveal_at_s": 14.4,
+  "reveal_pct_of_story": 75.0,
+  "style": "config/STYLE.md",
+  "story_shots": 12,
+  "avg_shot_s": 1.6
+ },
+ "shots": [
+  {
+   "id": "S01",
+   "beats": 5,
+   "start_s": 0.0,
+   "end_s": 2.4,
+   "dur_s": 2.4,
+   "start_f": 0,
+   "end_f": 72,
+   "frames": 72,
+   "description": "Hook: tight kurti at the mirror",
+   "shot": "medium-wide",
+   "fov_deg": 45,
+   "camera": "eye level, pitch -3°, 2.2 m",
+   "push_in_pct": 5,
+   "target_luma": "100-110",
+   "caption": "82 kg. Day 1.",
+   "label": null,
+   "sfx": [
+    "soft room tone"
+   ]
+  },
+  {
+   "id": "S02",
+   "beats": 4,
+   "start_s": 2.4,
+   "end_s": 4.32,
+   "dur_s": 1.92,
+   "start_f": 72,
+   "end_f": 130,
+   "frames": 58,
+   "description": "Close-up: holding back tears, then a deep breath",
+   "shot": "close-up",
+   "fov_deg": 30,
+   "camera": "eye level, pitch 0°, 0.9 m",
+   "push_in_pct": 4,
+   "target_luma": "95-105",
+   "caption": null,
+   "label": null,
+   "sfx": []
+  },
+  {
+   "id": "S03",
+   "beats": 2,
+   "start_s": 4.32,
+   "end_s": 5.28,
+   "dur_s": 0.96,
+   "start_f": 130,
+   "end_f": 158,
+   "frames": 28,
+   "description": "Insert: 5:30 AM alarm, her hand switches it off",
+   "shot": "insert",
+   "fov_deg": 32,
+   "camera": "top-down 60°, 0.5 m",
+   "push_in_pct": 3,
+   "target_luma": "85-95",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "alarm beep x2 (−24 dB)"
+   ]
+  },
+  {
+   "id": "S04",
+   "beats": 4,
+   "start_s": 5.28,
+   "end_s": 7.2,
+   "dur_s": 1.92,
+   "start_f": 158,
+   "end_f": 216,
+   "frames": 58,
+   "description": "Low angle: first sunrise walk on the terrace, out of breath",
+   "shot": "low-angle medium",
+   "fov_deg": 40,
+   "camera": "0.4 m high, pitch +12°, 2.0 m",
+   "push_in_pct": 5,
+   "target_luma": "110-120",
+   "caption": null,
+   "label": "Day 1",
+   "sfx": [
+    "whoosh 5 f before cut"
+   ]
+  },
+  {
+   "id": "S05",
+   "beats": 5,
+   "start_s": 7.2,
+   "end_s": 9.6,
+   "dur_s": 2.4,
+   "start_f": 216,
+   "end_f": 288,
+   "frames": 72,
+   "description": "Turning point: night, tired on the bed, looks at her old photo, wipes a tear, small determined smile",
+   "shot": "medium",
+   "fov_deg": 38,
+   "camera": "eye level (seated), pitch -5°, 1.6 m",
+   "push_in_pct": 3,
+   "target_luma": "85-95",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "dip-to-dark 12 f at start"
+   ]
+  },
+  {
+   "id": "S06",
+   "beats": 2,
+   "start_s": 9.6,
+   "end_s": 10.56,
+   "dur_s": 0.96,
+   "start_f": 288,
+   "end_f": 317,
+   "frames": 29,
+   "description": "Montage: skipping rope on the terrace, steady rhythm",
+   "shot": "medium",
+   "fov_deg": 38,
+   "camera": "eye level, pitch 0°, 2.0 m",
+   "push_in_pct": 4,
+   "target_luma": "115-125",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "whoosh 5 f before cut"
+   ]
+  },
+  {
+   "id": "S07",
+   "beats": 2,
+   "start_s": 10.56,
+   "end_s": 11.52,
+   "dur_s": 0.96,
+   "start_f": 317,
+   "end_f": 346,
+   "frames": 29,
+   "description": "Montage: wall calendar pages flip, red ticks",
+   "shot": "insert",
+   "fov_deg": 32,
+   "camera": "eye level, 0.7 m",
+   "push_in_pct": 3,
+   "target_luma": "115-125",
+   "caption": null,
+   "label": "Day 120",
+   "sfx": [
+    "paper flip on cut-in"
+   ]
+  },
+  {
+   "id": "S08",
+   "beats": 2,
+   "start_s": 11.52,
+   "end_s": 12.48,
+   "dur_s": 0.96,
+   "start_f": 346,
+   "end_f": 374,
+   "frames": 28,
+   "description": "Montage: measuring tape at waist, surprised smile",
+   "shot": "close-up",
+   "fov_deg": 30,
+   "camera": "eye level (waist), pitch -5°, 0.8 m",
+   "push_in_pct": 4,
+   "target_luma": "120-130",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "whoosh 5 f before cut"
+   ]
+  },
+  {
+   "id": "S09",
+   "beats": 2,
+   "start_s": 12.48,
+   "end_s": 13.44,
+   "dur_s": 0.96,
+   "start_f": 374,
+   "end_f": 403,
+   "frames": 29,
+   "description": "Montage: same mirror, kurti now loose, side pose",
+   "shot": "medium",
+   "fov_deg": 38,
+   "camera": "eye level, pitch -3°, 2.2 m (same as S01)",
+   "push_in_pct": 4,
+   "target_luma": "120-130",
+   "caption": null,
+   "label": "Day 240",
+   "sfx": [
+    "whoosh 5 f before cut"
+   ]
+  },
+  {
+   "id": "S10",
+   "beats": 2,
+   "start_s": 13.44,
+   "end_s": 14.4,
+   "dur_s": 0.96,
+   "start_f": 403,
+   "end_f": 432,
+   "frames": 29,
+   "description": "Montage: arms up, happy cheer, gold sparkle trail",
+   "shot": "medium",
+   "fov_deg": 38,
+   "camera": "eye level, pitch -3°, 2.2 m",
+   "push_in_pct": 5,
+   "target_luma": "125-130",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "riser into reveal"
+   ]
+  },
+  {
+   "id": "S11",
+   "beats": 6,
+   "start_s": 14.4,
+   "end_s": 17.28,
+   "dur_s": 2.88,
+   "start_f": 432,
+   "end_f": 518,
+   "frames": 86,
+   "description": "REVEAL: same mirror and angle as S01, emerald silk saree with gold zari border",
+   "shot": "medium-wide",
+   "fov_deg": 45,
+   "camera": "eye level, pitch -3°, 2.2 m (= S01), slow orbit 4°/s",
+   "push_in_pct": 3,
+   "target_luma": "125-130",
+   "caption": null,
+   "label": "Day 365 · 50 kg",
+   "sfx": [
+    "sparkle chime on frame 0 (downbeat)"
+   ]
+  },
+  {
+   "id": "S12",
+   "beats": 4,
+   "start_s": 17.28,
+   "end_s": 19.2,
+   "dur_s": 1.92,
+   "start_f": 518,
+   "end_f": 576,
+   "frames": 58,
+   "description": "Close-up: she adjusts a jhumka and smiles into the mirror",
+   "shot": "close-up",
+   "fov_deg": 28,
+   "camera": "eye level, pitch 0°, 0.9 m",
+   "push_in_pct": 4,
+   "target_luma": "120-130",
+   "caption": "Just me choosing me.",
+   "label": null,
+   "sfx": []
+  },
+  {
+   "id": "END",
+   "beats": null,
+   "start_s": 19.2,
+   "end_s": 23.2,
+   "dur_s": 4.0,
+   "start_f": 576,
+   "end_f": 696,
+   "frames": 120,
+   "description": "End card: S12 last frame dimmed, logo + @theunfilteredevolution",
+   "shot": "end card",
+   "fov_deg": 28,
+   "camera": "static",
+   "push_in_pct": 0,
+   "target_luma": "<=60",
+   "caption": null,
+   "label": null,
+   "sfx": [
+    "music fades to ≤ −45 dB"
+   ]
+  }
+ ]
+}

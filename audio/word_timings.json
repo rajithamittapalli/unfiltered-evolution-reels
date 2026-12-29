@@ -1,0 +1,610 @@
+{
+ "source": "ElevenLabs TTS character alignment (exact, not re-transcribed), shifted for the added gaps",
+ "voice_file": "audio/voice.mp3",
+ "duration_s": 42.553,
+ "intro_s": 1.0,
+ "gaps_after_paragraph_s": [
+  0.6,
+  0.6,
+  0.6,
+  0.6,
+  0.8
+ ],
+ "words": [
+  {
+   "i": 0,
+   "word": "జిమ్‌కి",
+   "start": 1.16,
+   "end": 1.48,
+   "para": 1
+  },
+  {
+   "i": 1,
+   "word": "వెళ్లకుండా",
+   "start": 1.52,
+   "end": 2.28,
+   "para": 1
+  },
+  {
+   "i": 2,
+   "word": "32",
+   "start": 2.36,
+   "end": 2.68,
+   "para": 1
+  },
+  {
+   "i": 3,
+   "word": "కిలోలు",
+   "start": 2.76,
+   "end": 3.293,
+   "para": 1
+  },
+  {
+   "i": 4,
+   "word": "తగ్గాను.",
+   "start": 3.32,
+   "end": 4.02,
+   "para": 1
+  },
+  {
+   "i": 5,
+   "word": "ఎలా?",
+   "start": 4.12,
+   "end": 4.68,
+   "para": 1
+  },
+  {
+   "i": 6,
+   "word": "Dance...",
+   "start": 4.92,
+   "end": 5.52,
+   "para": 1
+  },
+  {
+   "i": 7,
+   "word": "plus",
+   "start": 5.64,
+   "end": 5.88,
+   "para": 1
+  },
+  {
+   "i": 8,
+   "word": "tech.",
+   "start": 5.96,
+   "end": 6.44,
+   "para": 1
+  },
+  {
+   "i": 9,
+   "word": "Day",
+   "start": 7.36,
+   "end": 7.52,
+   "para": 2
+  },
+  {
+   "i": 10,
+   "word": "1",
+   "start": 7.6,
+   "end": 7.893,
+   "para": 2
+  },
+  {
+   "i": 11,
+   "word": "లో,",
+   "start": 7.92,
+   "end": 8.52,
+   "para": 2
+  },
+  {
+   "i": 12,
+   "word": "5",
+   "start": 8.64,
+   "end": 8.773,
+   "para": 2
+  },
+  {
+   "i": 13,
+   "word": "నిమిషాలు",
+   "start": 8.8,
+   "end": 9.2,
+   "para": 2
+  },
+  {
+   "i": 14,
+   "word": "కూడా",
+   "start": 9.24,
+   "end": 9.44,
+   "para": 2
+  },
+  {
+   "i": 15,
+   "word": "dance",
+   "start": 9.6,
+   "end": 9.76,
+   "para": 2
+  },
+  {
+   "i": 16,
+   "word": "చేయలేకపోయాను.",
+   "start": 9.84,
+   "end": 11.04,
+   "para": 2
+  },
+  {
+   "i": 17,
+   "word": "ఊపిరి",
+   "start": 11.12,
+   "end": 11.44,
+   "para": 2
+  },
+  {
+   "i": 18,
+   "word": "ఆడలేదు.",
+   "start": 11.52,
+   "end": 12.251,
+   "para": 2
+  },
+  {
+   "i": 19,
+   "word": "అప్పుడు",
+   "start": 12.92,
+   "end": 13.4,
+   "para": 3
+  },
+  {
+   "i": 20,
+   "word": "నా",
+   "start": 13.48,
+   "end": 13.64,
+   "para": 3
+  },
+  {
+   "i": 21,
+   "word": "phone",
+   "start": 13.72,
+   "end": 13.96,
+   "para": 3
+  },
+  {
+   "i": 22,
+   "word": "నే",
+   "start": 14.0,
+   "end": 14.093,
+   "para": 3
+  },
+  {
+   "i": 23,
+   "word": "నా",
+   "start": 14.12,
+   "end": 14.28,
+   "para": 3
+  },
+  {
+   "i": 24,
+   "word": "coach",
+   "start": 14.44,
+   "end": 14.6,
+   "para": 3
+  },
+  {
+   "i": 25,
+   "word": "అయింది.",
+   "start": 14.616,
+   "end": 15.28,
+   "para": 3
+  },
+  {
+   "i": 26,
+   "word": "Free",
+   "start": 15.32,
+   "end": 15.48,
+   "para": 3
+  },
+  {
+   "i": 27,
+   "word": "dance",
+   "start": 15.64,
+   "end": 15.88,
+   "para": 3
+  },
+  {
+   "i": 28,
+   "word": "workout",
+   "start": 15.96,
+   "end": 16.28,
+   "para": 3
+  },
+  {
+   "i": 29,
+   "word": "videos,",
+   "start": 16.36,
+   "end": 16.88,
+   "para": 3
+  },
+  {
+   "i": 30,
+   "word": "ఒక",
+   "start": 16.92,
+   "end": 17.08,
+   "para": 3
+  },
+  {
+   "i": 31,
+   "word": "step",
+   "start": 17.16,
+   "end": 17.32,
+   "para": 3
+  },
+  {
+   "i": 32,
+   "word": "counter",
+   "start": 17.4,
+   "end": 17.72,
+   "para": 3
+  },
+  {
+   "i": 33,
+   "word": "app,",
+   "start": 17.8,
+   "end": 18.08,
+   "para": 3
+  },
+  {
+   "i": 34,
+   "word": "ఇంకా",
+   "start": 18.12,
+   "end": 18.413,
+   "para": 3
+  },
+  {
+   "i": 35,
+   "word": "ఒక",
+   "start": 18.44,
+   "end": 18.68,
+   "para": 3
+  },
+  {
+   "i": 36,
+   "word": "చిన్న",
+   "start": 18.707,
+   "end": 19.0,
+   "para": 3
+  },
+  {
+   "i": 37,
+   "word": "smartwatch.",
+   "start": 19.08,
+   "end": 19.88,
+   "para": 3
+  },
+  {
+   "i": 38,
+   "word": "రోజుకి",
+   "start": 20.72,
+   "end": 21.2,
+   "para": 4
+  },
+  {
+   "i": 39,
+   "word": "20",
+   "start": 21.28,
+   "end": 21.493,
+   "para": 4
+  },
+  {
+   "i": 40,
+   "word": "నిమిషాలు.",
+   "start": 21.52,
+   "end": 22.293,
+   "para": 4
+  },
+  {
+   "i": 41,
+   "word": "Telugu",
+   "start": 22.347,
+   "end": 22.56,
+   "para": 4
+  },
+  {
+   "i": 42,
+   "word": "songs,",
+   "start": 22.64,
+   "end": 23.08,
+   "para": 4
+  },
+  {
+   "i": 43,
+   "word": "full",
+   "start": 23.2,
+   "end": 23.36,
+   "para": 4
+  },
+  {
+   "i": 44,
+   "word": "energy.",
+   "start": 23.44,
+   "end": 24.2,
+   "para": 4
+  },
+  {
+   "i": 45,
+   "word": "Watch",
+   "start": 24.24,
+   "end": 24.56,
+   "para": 4
+  },
+  {
+   "i": 46,
+   "word": "నా",
+   "start": 24.6,
+   "end": 24.72,
+   "para": 4
+  },
+  {
+   "i": 47,
+   "word": "heart",
+   "start": 24.84,
+   "end": 24.96,
+   "para": 4
+  },
+  {
+   "i": 48,
+   "word": "rate",
+   "start": 25.04,
+   "end": 25.12,
+   "para": 4
+  },
+  {
+   "i": 49,
+   "word": "చూపిస్తుంది,",
+   "start": 25.2,
+   "end": 26.08,
+   "para": 4
+  },
+  {
+   "i": 50,
+   "word": "app",
+   "start": 26.16,
+   "end": 26.32,
+   "para": 4
+  },
+  {
+   "i": 51,
+   "word": "నా",
+   "start": 26.36,
+   "end": 26.48,
+   "para": 4
+  },
+  {
+   "i": 52,
+   "word": "progress",
+   "start": 26.72,
+   "end": 26.96,
+   "para": 4
+  },
+  {
+   "i": 53,
+   "word": "track",
+   "start": 27.08,
+   "end": 27.2,
+   "para": 4
+  },
+  {
+   "i": 54,
+   "word": "చేస్తుంది.",
+   "start": 27.227,
+   "end": 28.007,
+   "para": 4
+  },
+  {
+   "i": 55,
+   "word": "No",
+   "start": 28.68,
+   "end": 28.84,
+   "para": 5
+  },
+  {
+   "i": 56,
+   "word": "strict",
+   "start": 29.0,
+   "end": 29.24,
+   "para": 5
+  },
+  {
+   "i": 57,
+   "word": "diet.",
+   "start": 29.32,
+   "end": 30.0,
+   "para": 5
+  },
+  {
+   "i": 58,
+   "word": "ఇంటి",
+   "start": 30.04,
+   "end": 30.28,
+   "para": 5
+  },
+  {
+   "i": 59,
+   "word": "భోజనం,",
+   "start": 30.307,
+   "end": 30.96,
+   "para": 5
+  },
+  {
+   "i": 60,
+   "word": "sugar",
+   "start": 31.0,
+   "end": 31.32,
+   "para": 5
+  },
+  {
+   "i": 61,
+   "word": "తక్కువ,",
+   "start": 31.4,
+   "end": 32.0,
+   "para": 5
+  },
+  {
+   "i": 62,
+   "word": "నీళ్లు",
+   "start": 32.04,
+   "end": 32.34,
+   "para": 5
+  },
+  {
+   "i": 63,
+   "word": "ఎక్కువ.",
+   "start": 32.36,
+   "end": 32.96,
+   "para": 5
+  },
+  {
+   "i": 64,
+   "word": "Consistency",
+   "start": 33.0,
+   "end": 33.72,
+   "para": 5
+  },
+  {
+   "i": 65,
+   "word": "నే",
+   "start": 33.8,
+   "end": 33.96,
+   "para": 5
+  },
+  {
+   "i": 66,
+   "word": "నా",
+   "start": 34.04,
+   "end": 34.2,
+   "para": 5
+  },
+  {
+   "i": 67,
+   "word": "superpower.",
+   "start": 34.4,
+   "end": 35.168,
+   "para": 5
+  },
+  {
+   "i": 68,
+   "word": "Data",
+   "start": 36.04,
+   "end": 36.36,
+   "para": 6
+  },
+  {
+   "i": 69,
+   "word": "అబద్ధం",
+   "start": 36.52,
+   "end": 36.84,
+   "para": 6
+  },
+  {
+   "i": 70,
+   "word": "చెప్పదు.",
+   "start": 36.867,
+   "end": 37.52,
+   "para": 6
+  },
+  {
+   "i": 71,
+   "word": "నువ్వు",
+   "start": 37.56,
+   "end": 37.72,
+   "para": 6
+  },
+  {
+   "i": 72,
+   "word": "కూడా",
+   "start": 37.8,
+   "end": 38.04,
+   "para": 6
+  },
+  {
+   "i": 73,
+   "word": "ఈ",
+   "start": 38.12,
+   "end": 38.16,
+   "para": 6
+  },
+  {
+   "i": 74,
+   "word": "రోజే",
+   "start": 38.2,
+   "end": 38.493,
+   "para": 6
+  },
+  {
+   "i": 75,
+   "word": "మొదలుపెట్టు.",
+   "start": 38.52,
+   "end": 39.427,
+   "para": 6
+  },
+  {
+   "i": 76,
+   "word": "Comment",
+   "start": 39.533,
+   "end": 39.64,
+   "para": 6
+  },
+  {
+   "i": 77,
+   "word": "లో",
+   "start": 39.72,
+   "end": 40.04,
+   "para": 6
+  },
+  {
+   "i": 78,
+   "word": "\"DANCE\"",
+   "start": 40.12,
+   "end": 40.48,
+   "para": 6
+  },
+  {
+   "i": 79,
+   "word": "అని",
+   "start": 40.52,
+   "end": 40.72,
+   "para": 6
+  },
+  {
+   "i": 80,
+   "word": "type",
+   "start": 40.76,
+   "end": 40.92,
+   "para": 6
+  },
+  {
+   "i": 81,
+   "word": "చెయ్యి,",
+   "start": 41.0,
+   "end": 41.347,
+   "para": 6
+  },
+  {
+   "i": 82,
+   "word": "నా",
+   "start": 41.373,
+   "end": 41.48,
+   "para": 6
+  },
+  {
+   "i": 83,
+   "word": "playlist",
+   "start": 41.68,
+   "end": 41.88,
+   "para": 6
+  },
+  {
+   "i": 84,
+   "word": "పంపిస్తా!",
+   "start": 41.907,
+   "end": 42.6,
+   "para": 6
+  }
+ ]
+}

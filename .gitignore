@@ -1,0 +1,17 @@
+.venv/
+.cache/
+renders/**/_tmp*/
+node_modules/
+
+# --- kept out of the public repo ---
+# Other creators' reels (study references only) and anything cut from them
+references/*.mp4
+references/*_frames.jpg
+renders/contact_sheets/video*
+audio/reference/*.wav
+# Raw voice sample of the creator's own voice (anyone could clone a voice from it)
+audio/reference/rajitha_voice_sample.mp3
+# Third-party 3D files: re-download with scripts/fetch_assets.sh
+#   (Mixamo models may be used in renders but not redistributed as files)
+assets/3d/
+assets/characters/

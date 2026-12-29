@@ -1,0 +1,24 @@
+{
+ "_about": "Code-motion settings per shot for Reel 01. focus = the point the push-in zooms toward (0-1 of the image). in = transition into the shot. fx = extra effects. Timings come from script/day1_vs_365.shots.json.",
+ "image_dir": "assets/stills",
+ "shots": {
+  "S01": {"image": "S01_hook_mirror.png",          "focus": [0.66, 0.30], "pan": [-0.010, 0.000], "in": "cut",      "fx": []},
+  "S02": {"image": "S02_tears_closeup.png",        "focus": [0.50, 0.38], "pan": [0.000, 0.006],  "in": "cut",      "fx": []},
+  "S03": {"image": "S03_alarm_insert.png",         "focus": [0.48, 0.58], "pan": [0.008, 0.000],  "in": "dissolve", "fx": []},
+  "S04": {"image": "S04_terrace_walk_lowangle.png","focus": [0.50, 0.30], "pan": [0.000, -0.010], "in": "dissolve", "fx": ["sun_glow"]},
+  "S05": {"image": "S05_night_turning_point.png",  "focus": [0.52, 0.28], "pan": [0.006, 0.000],  "in": "dip",      "fx": []},
+  "S06": {"image": "S06_skipping.png",             "focus": [0.45, 0.35], "pan": [0.000, 0.000],  "in": "cut_pop",  "fx": ["beat_bounce"]},
+  "S07": {"image": "S07_calendar_insert.png",      "focus": [0.52, 0.55], "pan": [0.000, 0.006],  "in": "cut_pop",  "fx": []},
+  "S08": {"image": "S08_measuring_tape.png",       "focus": [0.50, 0.55], "pan": [0.000, 0.000],  "in": "cut_pop",  "fx": []},
+  "S09": {"image": "S09_mirror_side_check.png",    "focus": [0.72, 0.30], "pan": [-0.006, 0.000], "in": "cut_pop",  "fx": []},
+  "S10": {"image": "S10_cheer_sparkles.png",       "focus": [0.70, 0.30], "pan": [0.000, -0.006], "in": "cut_pop",  "fx": ["sparkles"]}
+ },
+ "transitions": {"dissolve_frames": 10, "dip_frames": 12, "pop_scale": 1.04, "pop_frames": 6},
+ "text": {
+  "hook":   {"shot": "S01", "parts": [["82 kg. ", "#FFFFFF"], ["Day 1.", "#CEA56D"]], "size": 72, "y": 360},
+  "labels": [{"shot": "S04", "text": "Day 1", "size": 60, "y": 1180}],
+  "day_counter": {"from_shot": "S06", "to_shot": "S10", "start_day": 30, "end_day": 330, "size": 60, "y": 1180,
+                  "_note": "Replaces the separate Day 120 / Day 240 labels: one counter ticking up across the montage stays on screen 4.8 s (STYLE.md needs >= 1.2 s; a 0.96 s montage shot is too short). It reads ~120 during S07 and ~240 during S09."}
+ },
+ "look": {"vignette": 0.22, "font": "Poppins", "weight": 800, "stroke_px": 6, "stroke": "#150F10", "shadow": "rgba(21,15,16,0.55)"}
+}

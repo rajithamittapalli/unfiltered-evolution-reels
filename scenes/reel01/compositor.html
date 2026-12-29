@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2');}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Reel 01 compositor: turns AI stills into motion, following config/STYLE.md.
+// window.renderFrame(f) draws global frame f (30 fps) onto the canvas.
+const W = 1080, H = 1920, FPS = 30;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+let SHOTS, MOTION, BEAT, IMGS = {};
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const smooth = p => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p); };          // ease in-out
+const easeOut = p => 1 - Math.pow(1 - clamp(p, 0, 1), 3);
+const easeOutBack = (p, s = 1.4) => { p = clamp(p, 0, 1) - 1; return 1 + (s + 1) * p * p * p + s * p * p; };
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+
+window.init = async () => {
+  const [shots, motion] = await Promise.all([
+    fetch('/script/day1_vs_365.shots.json').then(r => r.json()),
+    fetch('/config/reel01_motion.json').then(r => r.json())]);
+  SHOTS = shots.shots.filter(s => motion.shots[s.id]); MOTION = motion; BEAT = shots.meta.beat_s;
+  await Promise.all(SHOTS.map(s => new Promise((ok, bad) => {
+    const im = new Image(); im.onload = () => ok(IMGS[s.id] = im); im.onerror = bad;
+    im.src = '/' + motion.image_dir + '/' + motion.shots[s.id].image; })));
+  await document.fonts.load('800 72px Poppins');
+  return { shots: SHOTS.map(s => s.id), last_frame: SHOTS[SHOTS.length - 1].end_f };
+};
+
+// Draw one shot at its local frame lf (may run a little past either end during transitions).
+function drawShot(s, lf, alpha = 1) {
+  const m = MOTION.shots[s.id], im = IMGS[s.id], n = s.frames, T = MOTION.transitions;
+  const e = smooth(lf / (n - 1));
+  const cover = Math.max(W / im.width, H / im.height);
+  let scale = cover * (1 + (s.push_in_pct / 100) * e);
+  if (m.in === 'cut_pop') scale *= 1 + (T.pop_scale - 1) * (1 - easeOut(lf / T.pop_frames));
+  // keep the focus point fixed on screen while zooming, plus a slow pan
+  const fx = m.focus[0] * im.width, fy = m.focus[1] * im.height;
+  const sx = W / 2 + (m.focus[0] - 0.5) * im.width * cover, sy = H / 2 + (m.focus[1] - 0.5) * im.height * cover;
+  let dx = sx - fx * scale + m.pan[0] * W * e, dy = sy - fy * scale + m.pan[1] * H * e;
+  if (m.fx.includes('beat_bounce')) dy -= 10 * Math.abs(Math.sin(Math.PI * (s.start_s + lf / FPS) / BEAT));
+  const dw = im.width * scale, dh = im.height * scale;
+  dx = clamp(dx, W - dw, 0); dy = clamp(dy, H - dh, 0);          // never show an empty edge
+  ctx.globalAlpha = alpha; ctx.drawImage(im, dx, dy, dw, dh);
+  const t = lf / FPS;
+  if (m.fx.includes('sun_glow')) glow(W * 0.62, H * 0.18, 520, `rgba(255,197,143,${(0.28 + 0.08 * Math.sin(t * 3)) * alpha})`);
+  if (m.fx.includes('sparkles')) sparkles(t, alpha);
+  ctx.globalAlpha = 1;
+}
+function glow(x, y, r, color) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, 'rgba(255,197,143,0)');
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+function sparkles(t, alpha) {
+  const r = rng(7); ctx.save(); ctx.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 70; i++) {
+    const a0 = r() * Math.PI * 2, rad = 180 + r() * 300, sp = 0.6 + r() * 0.9, rise = 60 + r() * 120;
+    const a = a0 + t * sp * 2.2, x = W * 0.66 + Math.cos(a) * rad * 0.75, y = H * 0.50 + Math.sin(a) * rad * 0.35 - t * rise;
+    const tw = 0.5 + 0.5 * Math.sin(t * 9 + i), sz = 2 + r() * 4;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, sz * 5);
+    g.addColorStop(0, `rgba(255,236,190,${0.95 * tw * alpha})`); g.addColorStop(0.3, `rgba(206,165,109,${0.55 * tw * alpha})`); g.addColorStop(1, 'rgba(206,165,109,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, sz * 5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+function vignette() {
+  const k = MOTION.look.vignette, g = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.35, W / 2, H * 0.45, H * 0.75);
+  g.addColorStop(0, 'rgba(21,15,16,0)'); g.addColorStop(1, `rgba(21,15,16,${k})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+// Caption: parts = [[text, color], ...], centred at y; pop-in scale/opacity.
+function caption(parts, size, y, scale, alpha) {
+  if (alpha <= 0) return;
+  const L = MOTION.look; ctx.save(); ctx.font = `${L.weight} ${size}px ${L.font}`; ctx.textBaseline = 'middle';
+  const widths = parts.map(p => ctx.measureText(p[0]).width), total = widths.reduce((a, b) => a + b, 0);
+  ctx.translate(W / 2, y); ctx.scale(scale, scale); ctx.globalAlpha = alpha;
+  let x = -total / 2;
+  parts.forEach((p, i) => {
+    ctx.lineJoin = 'round'; ctx.lineWidth = L.stroke_px * 2; ctx.strokeStyle = L.stroke;
+    ctx.shadowColor = L.shadow; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4; ctx.strokeText(p[0], x, 0);
+    ctx.shadowColor = 'transparent'; ctx.fillStyle = p[1]; ctx.fillText(p[0], x, 0); x += widths[i];
+  });
+  ctx.restore();
+}
+// STYLE.md 5: in at frame 6 of the shot (pop 8 f, fade 4 f), out 6 f before the cut (fade 6 f).
+function textTiming(lf, n, inAt = 6) {
+  const a = Math.min(clamp((lf - inAt) / 4, 0, 1), clamp((n - 6 - lf) / 6, 0, 1));
+  return { scale: 0.85 + 0.15 * easeOutBack((lf - inAt) / 8), alpha: a };
+}
+
+window.renderFrame = (f) => {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const T = MOTION.transitions, i = SHOTS.findIndex(s => f >= s.start_f && f < s.end_f);
+  if (i < 0) return;
+  const s = SHOTS[i], lf = f - s.start_f, next = SHOTS[i + 1], prev = SHOTS[i - 1];
+  const half = T.dissolve_frames / 2, m = MOTION.shots[s.id];
+  if (m.in === 'dissolve' && prev && lf < half) {                       // second half of a dissolve into s
+    drawShot(prev, prev.frames + lf); drawShot(s, lf, (lf + half) / T.dissolve_frames);
+  } else if (next && MOTION.shots[next.id].in === 'dissolve' && s.frames - lf <= half) {   // first half
+    const k = s.frames - lf; drawShot(s, lf); drawShot(next, -k, (half - k) / T.dissolve_frames);
+  } else drawShot(s, lf);
+  // dip-to-dark: S04's last 4 frames darken, S05 rises from black over 12 frames
+  if (next && MOTION.shots[next.id].in === 'dip' && s.frames - lf <= 4) { ctx.fillStyle = `rgba(0,0,0,${1 - (s.frames - lf) / 4})`; ctx.fillRect(0, 0, W, H); }
+  if (m.in === 'dip' && lf < T.dip_frames) { ctx.fillStyle = `rgba(0,0,0,${1 - lf / T.dip_frames})`; ctx.fillRect(0, 0, W, H); }
+  vignette();
+  const X = MOTION.text;
+  if (s.id === X.hook.shot) { const t = textTiming(lf, s.frames); caption(X.hook.parts, X.hook.size, X.hook.y, t.scale, t.alpha); }
+  X.labels.filter(l => l.shot === s.id).forEach(l => { const t = textTiming(lf, s.frames); caption([[l.text, '#FFFFFF']], l.size, l.y, t.scale, t.alpha); });
+  const C = X.day_counter, a = SHOTS.find(z => z.id === C.from_shot), b = SHOTS.find(z => z.id === C.to_shot);
+  if (a && b && f >= a.start_f + 2 && f < b.end_f) {
+    const p = (f - a.start_f) / (b.end_f - a.start_f), day = Math.round(C.start_day + (C.end_day - C.start_day) * p);
+    const t = textTiming(f - a.start_f, 1e9, 2);
+    caption([['Day ', '#FFFFFF'], [String(day), '#CEA56D']], C.size, C.y, t.scale, t.alpha);
+  }
+};
+</script></body></html>

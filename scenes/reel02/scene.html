@@ -1,0 +1,332 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2');}
+@font-face{font-family:'Baloo Tammudu 2';font-weight:800;src:url(/node_modules/@fontsource/baloo-tammudu-2/files/baloo-tammudu-2-telugu-800-normal.woff2) format('woff2');}
+html,body{margin:0;background:#000}canvas{display:block}#gl{position:absolute;left:-9999px}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="out" width="1080" height="1920"></canvas>
+<script type="module">
+// Reel 02 3D scene: PBR room + HDRI image lighting + soft shadows, following config/STYLE.md.
+// window.init() loads everything; window.renderAt(t) renders the final frame (3D + captions) at timeline time t (s).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+
+const W = 1080, H = 1920, GOLD = '#CEA56D', ROSE = '#A6596B', LAV = '#A46E94', INK = '#150F10';
+const out = document.getElementById('out'), o2 = out.getContext('2d');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.domElement.id = 'gl'; document.body.appendChild(renderer.domElement);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(), hudScene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 60);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bokeh = new BokehPass(scene, camera, { focus: 3, aperture: 0.0025, maxblur: 0.008 }); composer.addPass(bokeh);
+composer.addPass(new OutputPass());
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = p => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p); };
+const backOut = (p, s = 1.4) => { p = clamp(p, 0, 1) - 1; return 1 + (s + 1) * p * p * p + s * p * p; };
+const XB = { bones: {}, rest: {}, actions: {} }, MB = { order: [], rest: {}, restLocal: {} };
+let CFG, WORDS, ENV = {}, michelle, mixer, actions = {}, bones = {}, huds = {}, props = {}, L = {}, sparkles;
+
+// ---------- canvas helpers ----------
+function cnv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function rr(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+function noiseTex(size, base, amp, seed = 3) {
+  const c = cnv(size, size), g = c.getContext('2d'), d = g.createImageData(size, size); let s = seed;
+  for (let i = 0; i < size * size; i++) { s = (s * 1664525 + 1013904223) >>> 0; const v = base + ((s / 4294967296) - 0.5) * amp; d.data.set([v, v, v, 255], i * 4); }
+  g.putImageData(d, 0, 0); g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+}
+function M(o, p) { if (p.position) o.position.copy(p.position); for (const k in p) if (k !== 'position') o[k] = p[k]; return o; }
+function font(sz) { return `800 ${sz}px Poppins, "Baloo Tammudu 2"`; }
+
+// ---------- room (PBR) ----------
+function buildRoom(tex) {
+  const floorMat = new THREE.MeshStandardMaterial({ map: tex.wood, bumpMap: tex.woodBump, bumpScale: 1.2, roughnessMap: tex.woodRough, roughness: 1, metalness: 0 });
+  for (const t of [tex.wood, tex.woodBump, tex.woodRough]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(5, 5); t.anisotropy = 8; }
+  tex.wood.colorSpace = THREE.SRGBColorSpace;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), floorMat); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  const plaster = noiseTex(256, 128, 60); plaster.repeat.set(6, 3);
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#C2967F', roughness: 0.92, bumpMap: plaster, bumpScale: 0.6 });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(12, 5), wallMat); back.position.set(0, 2.5, -2.2); back.receiveShadow = true; scene.add(back);
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(12, 5), wallMat); side.rotation.y = Math.PI / 2; side.position.set(-2.6, 2.5, 0); side.receiveShadow = true; scene.add(side);
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(12, 0.12, 0.03), new THREE.MeshStandardMaterial({ color: '#EADFD6', roughness: 0.6 })); skirt.position.set(0, 0.06, -2.18); scene.add(skirt);
+  // window on the side wall: frame + glowing sky panel (practical light)
+  const win = new THREE.Group(); win.position.set(-2.58, 1.55, -0.6); win.rotation.y = Math.PI / 2; scene.add(win);
+  props.windowGlass = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.6), new THREE.MeshBasicMaterial({ color: '#FFE6C4', toneMapped: false })); win.add(props.windowGlass);
+  const frameMat = new THREE.MeshStandardMaterial({ color: '#F3EBE3', roughness: 0.5 });
+  for (const [w, h, x, y] of [[1.52, 0.07, 0, 0.83], [1.52, 0.07, 0, -0.83], [0.07, 1.7, 0.73, 0], [0.07, 1.7, -0.73, 0], [0.04, 1.6, 0, 0], [1.4, 0.04, 0, 0.2]]) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), frameMat); m.position.set(x, y, 0.03); win.add(m); }
+  const curtain = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 2.3, 24, 1), new THREE.MeshStandardMaterial({ color: '#E9DCCF', roughness: 0.95, side: THREE.DoubleSide }));
+  const pos = curtain.geometry.attributes.position; for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * 40) * 0.025); curtain.geometry.computeVertexNormals();
+  curtain.position.set(0.98, 0.05, 0.08); win.add(curtain);
+  // yoga mat (lavender), sofa, cushions, lamp, plant, shelf, wall art
+  const mat = new THREE.Mesh(new RoundedBoxGeometry(0.68, 0.012, 1.85, 2, 0.006), new THREE.MeshStandardMaterial({ color: LAV, roughness: 0.85 }));
+  mat.position.set(0, 0.006, 0.1); mat.receiveShadow = true; scene.add(mat);
+  const sofaMat = new THREE.MeshStandardMaterial({ color: '#B79C89', roughness: 0.95 }), sofa = new THREE.Group(); sofa.position.set(1.45, 0, -1.75); scene.add(sofa);
+  for (const [w, h, d, x, y, z] of [[1.9, 0.42, 0.85, 0, 0.21, 0], [1.9, 0.5, 0.2, 0, 0.62, -0.33], [0.2, 0.55, 0.85, -0.95, 0.35, 0], [0.2, 0.55, 0.85, 0.95, 0.35, 0]]) {
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, 0.06), sofaMat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; sofa.add(m); }
+  for (const [x, c] of [[-0.5, ROSE], [0.45, GOLD]]) { const m = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.38, 0.14, 3, 0.07), new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })); m.position.set(x, 0.6, -0.18); m.rotation.z = x * 0.2; m.castShadow = true; sofa.add(m); }
+  const lamp = new THREE.Group(); lamp.position.set(-1.75, 0, -1.6); scene.add(lamp);
+  const brass = new THREE.MeshStandardMaterial({ color: GOLD, metalness: 1, roughness: 0.35 });
+  lamp.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 0.03, 32), brass), { position: new THREE.Vector3(0, 0.015, 0) }));
+  lamp.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.45, 12), brass), { position: new THREE.Vector3(0, 0.74, 0) }));
+  props.lampShade = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.25, 0.32, 40, 1, true), new THREE.MeshStandardMaterial({ color: '#FFF1DC', emissive: '#FFC58F', emissiveIntensity: 1.6, side: THREE.DoubleSide, roughness: 0.8 }));
+  props.lampShade.position.set(0, 1.5, 0); lamp.add(props.lampShade);
+  L.lamp = new THREE.PointLight('#FFC58F', 2.2, 5, 2); L.lamp.position.set(0, 1.45, 0); lamp.add(L.lamp);
+  const plant = new THREE.Group(); plant.position.set(2.15, 0, -1.2); scene.add(plant);
+  plant.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.38, 32), new THREE.MeshStandardMaterial({ color: '#E8DDD2', roughness: 0.7 })), { position: new THREE.Vector3(0, 0.19, 0), castShadow: true }));
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#5E7A55', roughness: 0.7 });
+  for (let i = 0; i < 16; i++) { const a = i * 2.4, r = 0.08 + (i % 4) * 0.05; const lf = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), leafMat);
+    lf.scale.set(0.45, 1.6, 0.12); lf.position.set(Math.cos(a) * r, 0.62 + (i % 5) * 0.11, Math.sin(a) * r); lf.rotation.set(Math.sin(a) * 0.6, a, Math.cos(a) * 0.6); lf.castShadow = true; plant.add(lf); }
+  const shelfMat = new THREE.MeshStandardMaterial({ color: '#8A6A55', roughness: 0.7 });
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.035, 0.22), shelfMat); shelf.position.set(-0.55, 1.62, -2.08); shelf.castShadow = true; scene.add(shelf);
+  const bookCols = ['#A6596B', '#CEA56D', '#E8DDD2', '#A46E94', '#7D6A60', '#D9C2A7'];
+  for (let i = 0; i < 9; i++) { const h = 0.18 + (i * 37 % 7) * 0.012; const b = new THREE.Mesh(new THREE.BoxGeometry(0.04 + (i % 3) * 0.01, h, 0.16), new THREE.MeshStandardMaterial({ color: bookCols[i % 6], roughness: 0.8 }));
+    b.position.set(-1.05 + i * 0.065, 1.64 + h / 2, -2.06); b.castShadow = true; scene.add(b); }
+  const art = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.03), brass); art.position.set(0.55, 1.75, -2.18); scene.add(art);
+  const artC = cnv(256, 320), ag = artC.getContext('2d'); const grd = ag.createLinearGradient(0, 0, 0, 320); grd.addColorStop(0, '#F1D9C4'); grd.addColorStop(1, '#C98E7C'); ag.fillStyle = grd; ag.fillRect(0, 0, 256, 320);
+  ag.fillStyle = '#A6596B'; ag.beginPath(); ag.arc(128, 150, 70, 0, 7); ag.fill(); ag.fillStyle = '#E8C9A8'; ag.fillRect(0, 230, 256, 90);
+  const artP = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.82), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(artC), roughness: 0.9 })); artP.material.map.colorSpace = THREE.SRGBColorSpace; artP.position.set(0.55, 1.75, -2.16); scene.add(artP);
+  // side table with home food + water (S15)
+  const table = new THREE.Group(); table.position.set(-1.15, 0, 0.55); scene.add(table); props.table = table;
+  const wood = new THREE.MeshStandardMaterial({ map: tex.wood, roughness: 0.55 });
+  table.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.04, 48), wood), { position: new THREE.Vector3(0, 0.6, 0), castShadow: true, receiveShadow: true }));
+  table.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.58, 16), brass), { position: new THREE.Vector3(0, 0.3, 0) }));
+  const steel = new THREE.MeshStandardMaterial({ color: '#D8D8DA', metalness: 1, roughness: 0.22 });
+  const thali = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.16, 0.015, 48), steel); thali.position.set(0.04, 0.628, 0.02); thali.castShadow = true; table.add(thali);
+  for (const [x, z, c] of [[-0.06, -0.07, '#E0A030'], [0.07, -0.08, '#7A9A4A'], [0.11, 0.05, '#B5542F'], [-0.04, 0.07, '#F4EFE6']]) {
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.03, 24), steel); bowl.position.set(0.04 + x, 0.65, 0.02 + z); table.add(bowl);
+    const food = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.006, 24), new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })); food.position.set(0.04 + x, 0.664, 0.02 + z); table.add(food); }
+  const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.24, 32), new THREE.MeshPhysicalMaterial({ color: '#DDEEFF', roughness: 0.05, transmission: 0.9, thickness: 0.02, ior: 1.45 }));
+  bottle.position.set(-0.2, 0.74, -0.05); table.add(bottle);
+  table.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 24), new THREE.MeshStandardMaterial({ color: GOLD, metalness: 1, roughness: 0.3 })), { position: new THREE.Vector3(-0.2, 0.875, -0.05) }));
+}
+
+// ---------- tech props: phone coach on a tripod, smartwatch ----------
+function phoneScreen(t) {
+  const c = props.phoneC, g = c.getContext('2d'); g.fillStyle = '#1B1416'; g.fillRect(0, 0, 300, 620);
+  const gr = g.createLinearGradient(0, 80, 0, 520); gr.addColorStop(0, '#3A2A35'); gr.addColorStop(1, '#5A3B4C'); g.fillStyle = gr; rr(g, 14, 70, 272, 420, 24); g.fill();
+  const b = Math.sin(t * Math.PI * 2) * 14; g.strokeStyle = LAV; g.lineWidth = 16; g.lineCap = 'round';   // a little dancer on screen
+  g.fillStyle = '#F1D9C4'; g.beginPath(); g.arc(150, 170 + b * 0.3, 26, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(150, 200); g.lineTo(150, 320); g.moveTo(150, 220); g.lineTo(95, 180 - b); g.moveTo(150, 220); g.lineTo(205, 180 + b);
+  g.moveTo(150, 320); g.lineTo(115 - b * 0.5, 420); g.moveTo(150, 320); g.lineTo(190 + b * 0.5, 420); g.stroke();
+  g.fillStyle = '#FFFFFF'; g.font = font(30); g.textAlign = 'center'; g.fillText('DANCE WORKOUT', 150, 42);
+  g.fillStyle = GOLD; g.font = font(26); g.fillText('20 min · Telugu hits', 150, 540);
+  g.fillStyle = '#3A2E30'; rr(g, 30, 570, 240, 10, 5); g.fill(); g.fillStyle = GOLD; rr(g, 30, 570, 240 * ((t * 0.07) % 1), 10, 5); g.fill();
+  props.phoneTex.needsUpdate = true;
+}
+function buildTech() {
+  const tri = new THREE.Group(); tri.position.set(1.05, 0, 1.45); tri.lookAt(0, 0, 0); scene.add(tri); props.phone = tri;
+  const black = new THREE.MeshStandardMaterial({ color: '#1A1A1C', metalness: 0.6, roughness: 0.35 });
+  for (let i = 0; i < 3; i++) { const a = i * 2.094; const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.78, 8), black);
+    leg.position.set(Math.cos(a) * 0.14, 0.37, Math.sin(a) * 0.14); leg.lookAt(0, 0.74, 0); leg.rotateX(Math.PI / 2); leg.castShadow = true; tri.add(leg); }
+  tri.add(M(new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.25, 8), black), { position: new THREE.Vector3(0, 0.86, 0) }));
+  const body = new THREE.Mesh(new RoundedBoxGeometry(0.085, 0.175, 0.009, 3, 0.004), black); body.position.set(0, 1.07, 0); body.castShadow = true; tri.add(body);
+  props.phoneC = cnv(300, 620); props.phoneTex = new THREE.CanvasTexture(props.phoneC); props.phoneTex.colorSpace = THREE.SRGBColorSpace;
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.077, 0.163), new THREE.MeshBasicMaterial({ map: props.phoneTex, toneMapped: false })); scr.position.set(0, 1.07, 0.0052); tri.add(scr);
+  props.phoneGlow = new THREE.PointLight('#C9B6FF', 0.0, 1.2, 2); props.phoneGlow.position.set(0, 1.07, 0.1); tri.add(props.phoneGlow);
+  // smartwatch on the left wrist
+  const watch = new THREE.Group(); props.watch = watch;
+  watch.add(new THREE.Mesh(new RoundedBoxGeometry(0.036, 0.012, 0.042, 3, 0.005), black));
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.006, 8, 32), new THREE.MeshStandardMaterial({ color: ROSE, roughness: 0.6 })); band.rotation.y = Math.PI / 2; band.position.y = -0.024; watch.add(band);
+  props.watchC = cnv(160, 180); props.watchTex = new THREE.CanvasTexture(props.watchC); props.watchTex.colorSpace = THREE.SRGBColorSpace;
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.035), new THREE.MeshBasicMaterial({ map: props.watchTex, toneMapped: false })); ws.rotation.x = -Math.PI / 2; ws.position.y = 0.0065; watch.add(ws);
+}
+function watchScreen(bpm) {
+  const g = props.watchC.getContext('2d'); g.fillStyle = '#0D0A0B'; g.fillRect(0, 0, 160, 180);
+  g.fillStyle = ROSE; g.font = font(40); g.textAlign = 'center'; g.fillText('♥', 80, 60); g.fillStyle = '#FFFFFF'; g.font = font(58); g.fillText(String(bpm), 80, 128);
+  g.fillStyle = GOLD; g.font = font(24); g.fillText('BPM', 80, 162); props.watchTex.needsUpdate = true;
+}
+
+// ---------- holographic HUD panels ----------
+function drawPanel(h, t) {
+  const g = h.g, cw = 640, ch = 400, s = h.spec; g.clearRect(0, 0, cw, ch);
+  g.save(); g.shadowColor = s.color || GOLD; g.shadowBlur = 28; g.strokeStyle = s.color || GOLD; g.lineWidth = 6;
+  const bg = g.createLinearGradient(0, 0, 0, ch); bg.addColorStop(0, 'rgba(21,15,16,0.72)'); bg.addColorStop(1, 'rgba(21,15,16,0.48)');
+  rr(g, 18, 18, cw - 36, ch - 36, 44); g.fillStyle = bg; g.fill(); g.stroke(); g.restore();
+  g.textAlign = 'center'; g.textBaseline = 'middle'; const k = clamp((t - s.in_s) / 1.0, 0, 1);
+  if (s.kind === 'badge') { g.fillStyle = s.color || GOLD; g.font = font(s.text.length > 7 ? 104 : 150); g.fillText(s.text, cw / 2, ch / 2 + 8); }
+  if (s.kind === 'steps') { const v = Math.round((s.count_from ?? s.value) + (s.value - (s.count_from ?? s.value)) * smooth(k));
+    g.fillStyle = GOLD; for (const [x, y, r] of [[120, 175, 0.3], [165, 225, -0.3]]) { g.save(); g.translate(x, y); g.rotate(r); g.beginPath(); g.ellipse(0, 0, 22, 38, 0, 0, 7); g.fill(); g.restore(); }
+    g.fillStyle = '#FFFFFF'; g.font = font(130); g.fillText(v.toLocaleString('en-IN'), 390, 185); g.fillStyle = GOLD; g.font = font(52); g.fillText('steps today', 390, 300); }
+  if (s.kind === 'heart') { const c = s.color || ROSE, beat = 1 + 0.12 * Math.max(0, Math.sin(t * Math.PI * 2 * (s.value / 60)));
+    g.save(); g.translate(140, 190); g.scale(beat, beat); g.fillStyle = c; g.beginPath(); g.moveTo(0, 55); g.bezierCurveTo(-110, -10, -60, -95, 0, -40); g.bezierCurveTo(60, -95, 110, -10, 0, 55); g.fill(); g.restore();
+    g.fillStyle = '#FFFFFF'; g.font = font(150); g.fillText(String(s.value), 410, 175); g.fillStyle = c; g.font = font(52); g.fillText('BPM', 410, 290);
+    g.strokeStyle = c; g.lineWidth = 6; g.beginPath(); for (let x = 60; x < 600; x += 4) { const ph = ((x - t * 260) % 160 + 160) % 160; const y = 345 - (ph > 60 && ph < 72 ? -38 : ph > 72 && ph < 80 ? 22 : 0); x === 60 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
+  if (s.kind === 'timer') { g.lineWidth = 22; g.strokeStyle = 'rgba(206,165,109,0.25)'; g.beginPath(); g.arc(175, 200, 115, 0, 7); g.stroke();
+    g.strokeStyle = GOLD; g.lineCap = 'round'; g.beginPath(); g.arc(175, 200, 115, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (0.15 + 0.85 * smooth(k))); g.stroke();
+    g.fillStyle = '#FFFFFF'; g.font = font(64); g.fillText(s.value, 175, 205); g.font = font(70); g.fillText('20 min', 460, 170); g.fillStyle = GOLD; g.font = font(50); g.fillText('every day', 460, 255); }
+  if (s.kind === 'chart') { const p = (s.progress ?? 1) * smooth(k), x0 = 80, x1 = 580, y0 = 110, y1 = 300; g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 2;
+    for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(x0, y0 + i * 63); g.lineTo(x1, y0 + i * 63); g.stroke(); }
+    const kg = u => 82 - 32 * (1 - Math.pow(1 - u, 1.6)), Y = v => y0 + (82 - v) / 32 * (y1 - y0);
+    g.strokeStyle = GOLD; g.lineWidth = 9; g.lineJoin = 'round'; g.shadowColor = GOLD; g.shadowBlur = 16; g.beginPath();
+    for (let i = 0; i <= 60; i++) { const u = i / 60 * p; const x = x0 + (x1 - x0) * u, y = Y(kg(u)) + Math.sin(i * 1.7) * 4; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.shadowBlur = 0;
+    const ex = x0 + (x1 - x0) * p, ey = Y(kg(p)); g.fillStyle = '#FFFFFF'; g.beginPath(); g.arc(ex, ey, 13, 0, 7); g.fill();
+    g.textAlign = 'left'; g.font = font(46); g.fillStyle = '#FFFFFF'; g.fillText('82 kg', 70, 62); g.textAlign = 'right'; g.fillStyle = GOLD; g.fillText(Math.round(kg(p)) + ' kg', 590, 62);
+    g.textAlign = 'center'; g.font = font(34); g.fillStyle = 'rgba(255,255,255,0.75)'; g.fillText('progress · 365 days', 330, 352); }
+  if (s.kind === 'diet') { const rows = [['ఇంటి భోజనం', '✓', '#9BC48A'], ['sugar', '↓', ROSE], ['నీళ్లు', '↑', '#8FC3E8']];
+    rows.forEach(([a, b, c], i) => { const y = 105 + i * 100; g.textAlign = 'left'; g.fillStyle = '#FFFFFF'; g.font = font(62); g.fillText(a, 80, y + 6); g.textAlign = 'center'; g.fillStyle = c; g.font = `800 80px Poppins, "DejaVu Sans", sans-serif`; g.fillText(b, 545, y); }); }
+  if (s.kind === 'calendar') { const n = 35, f = Math.round(n * (s.fill ?? 1) * smooth(k)); g.font = font(44); g.fillStyle = '#FFFFFF'; g.fillText('Day streak', cw / 2, 62);
+    for (let i = 0; i < n; i++) { const x = 92 + (i % 7) * 76, y = 110 + Math.floor(i / 7) * 52; g.fillStyle = i < f ? GOLD : 'rgba(255,255,255,0.15)'; rr(g, x - 28, y, 56, 40, 10); g.fill();
+      if (i < f) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(x - 12, y + 20); g.lineTo(x - 3, y + 30); g.lineTo(x + 14, y + 10); g.stroke(); } } }
+  h.tex.needsUpdate = true;
+}
+function hudFor(spec, key) {
+  if (!huds[key]) { const c = cnv(640, 400), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 400 / 640), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+    m.renderOrder = 10; m.material.depthTest = false; hudScene.add(m); huds[key] = { mesh: m, g: c.getContext('2d'), tex, spec }; }
+  return huds[key];
+}
+
+// ---------- character ----------
+function poseFx(kind, t) {
+  const b = n => bones['mixamorig' + n], rot = (n, x, y = 0, z = 0) => { const o = b(n); if (o) { o.rotateX(x); o.rotateY(y); o.rotateZ(z); } };
+  if (kind === 'tired') { const br = Math.sin(t * Math.PI * 2 * 0.9) * 0.03;      // bent over, catching breath
+    rot('Spine', 0.16 + br); rot('Spine1', 0.1); rot('Spine2', 0.05 + br); rot('Neck', -0.06); rot('Head', -0.14 - br * 2, 0.12); }
+  if (kind === 'proud') { rot('Spine2', -0.06); rot('Head', -0.08); }
+}
+function setPose(clipName, ct) {
+  const A = actions[clipName] || actions.idle;
+  for (const a of Object.values(actions)) if (!a.xbot) a.enabled = false;
+  if (!A.xbot) { A.enabled = true; A.setEffectiveWeight(1); A.play(); A.time = ct % A.getClip().duration; mixer.update(0); return; }
+  // play on Xbot, then copy each joint's world rotation (relative to its rest pose) onto Michelle
+  for (const a of Object.values(XB.actions)) a.enabled = false;
+  const xa = XB.actions[clipName]; xa.enabled = true; xa.setEffectiveWeight(1); xa.play(); xa.time = ct % xa.getClip().duration; XB.mixer.update(0); XB.root.updateMatrixWorld(true);
+  const tp = actions.TPose; tp.enabled = true; tp.play(); tp.time = 0; mixer.update(0); michelle.updateMatrixWorld(true);
+  const qs = new THREE.Quaternion(), qp = new THREE.Quaternion();
+  for (const b of MB.order) { const xbn = XB.bones[b.name]; if (!xbn || b.name.includes('Hips')) continue;
+    xbn.getWorldQuaternion(qs); qs.multiply(XB.rest[b.name].clone().invert()).multiply(MB.rest[b.name]);
+    b.parent.getWorldQuaternion(qp); b.quaternion.copy(qp.invert().multiply(qs)); b.updateMatrixWorld(true); }
+}
+
+// ---------- moods (STYLE.md section 3) ----------
+const MOODS = {
+  morning: { exp: 0.64, key: 3.0, fill: 0.36, rim: 0.7, hemi: 0.32, env: 0.55, hdri: 'warm', lamp: 2.2, win: '#FFE6C4' },
+  bright:  { exp: 0.7, key: 3.4, fill: 0.36, rim: 0.75, hemi: 0.34, env: 0.6, hdri: 'warm', lamp: 2.0, win: '#FFF1DD' },
+  golden:  { exp: 0.66, key: 3.2, fill: 0.32, rim: 0.8, hemi: 0.3, env: 0.55, hdri: 'warm', lamp: 2.6, win: '#FFD9A8', keyCol: '#FFB98A' },
+  payoff:  { exp: 0.7, key: 3.5, fill: 0.34, rim: 0.8, hemi: 0.33, env: 0.65, hdri: 'warm', lamp: 2.4, win: '#FFE2B8', sparkles: true },
+  day1:    { exp: 0.9, key: 1.25, fill: 0.55, rim: 0.6, hemi: 0.22, env: 0.35, hdri: 'cool', lamp: 0.9, win: '#B9C4D6', keyCol: '#E8C8A8' },
+};
+function applyMood(m, t) {
+  renderer.toneMappingExposure = m.exp; L.key.intensity = m.key; L.key.color.set(m.keyCol || '#FFC58F');
+  L.fill.intensity = m.key * m.fill; L.rim.intensity = m.key * m.rim; L.hemi.intensity = m.hemi; L.lamp.intensity = m.lamp;
+  scene.environment = ENV[m.hdri]; scene.environmentIntensity = m.env; props.windowGlass.material.color.set(m.win);
+  props.lampShade.material.emissiveIntensity = m.lamp * 0.7; sparkles.visible = !!m.sparkles;
+  if (m.sparkles) { const p = sparkles.geometry.attributes.position, b = sparkles.userData.base;
+    for (let i = 0; i < p.count; i++) { const a = b[i * 3] + t * (0.4 + (i % 5) * 0.1), r = b[i * 3 + 2]; p.setXYZ(i, Math.cos(a) * r, b[i * 3 + 1] + ((t * 0.15 + i * 0.013) % 0.6), Math.sin(a) * r * 0.6); } p.needsUpdate = true; }
+}
+
+// ---------- captions, subtitles, vignette (STYLE.md section 5) ----------
+function textLine(parts, size, y, scale = 1, alpha = 1) {
+  o2.save(); o2.font = font(size); o2.textBaseline = 'middle'; const ws = parts.map(p => o2.measureText(p[0]).width), tw = ws.reduce((a, b) => a + b, 0);
+  o2.translate(W / 2, y); o2.scale(scale, scale); o2.globalAlpha = alpha; let x = -tw / 2;
+  parts.forEach((p, i) => { o2.lineJoin = 'round'; o2.lineWidth = 12; o2.strokeStyle = INK; o2.shadowColor = 'rgba(21,15,16,0.55)'; o2.shadowBlur = 12; o2.shadowOffsetY = 4;
+    o2.strokeText(p[0], x, 0); o2.shadowColor = 'transparent'; o2.fillStyle = p[1]; o2.fillText(p[0], x, 0); x += ws[i]; }); o2.restore();
+}
+let CHUNKS = [];
+function buildChunks() {
+  let cur = null;
+  for (const w of WORDS.words) { const txt = w.word;
+    if (!cur || cur.para !== w.para || (cur.text + ' ' + txt).length > 24) { cur = { para: w.para, words: [], text: '' }; CHUNKS.push(cur); }
+    cur.words.push(w); cur.text = cur.words.map(x => x.word).join(' '); }
+  for (const c of CHUNKS) { c.start = c.words[0].start; c.end = c.words[c.words.length - 1].end; }
+}
+function subtitle(t) {
+  const c = CHUNKS.find((c, i) => t >= c.start - 0.08 && t < (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1].start - 0.08, c.end + 0.6) : c.end + 0.6)); if (!c) return;
+  const parts = []; c.words.forEach((w, i) => parts.push([w.word + (i < c.words.length - 1 ? ' ' : ''), t >= w.start - 0.03 && t < (c.words[i + 1]?.start ?? w.end + 0.3) ? GOLD : '#FFFFFF']));
+  textLine(parts, 54, 1330);
+}
+function captionFor(shot, t) {
+  const lt = t - shot.t0, n = shot.t1 - shot.t0, a = Math.min(clamp((lt - 0.2) / 0.133, 0, 1), clamp((n - 0.2 - lt) / 0.2, 0, 1)), sc = 0.85 + 0.15 * backOut((lt - 0.2) / 0.267);
+  if (shot.caption) shot.caption.lines.forEach((ln, i) => textLine(ln, shot.caption.size, shot.caption.y + i * shot.caption.size * 1.15, sc, a));
+  if (shot.label) textLine([[shot.label.text, '#FFFFFF']], 60, shot.label.y, sc, a);
+}
+function vignette(k) { const g = o2.createRadialGradient(W / 2, H * 0.45, H * 0.32, W / 2, H * 0.45, H * 0.78); g.addColorStop(0, 'rgba(21,15,16,0)'); g.addColorStop(1, `rgba(21,15,16,${k})`); o2.fillStyle = g; o2.fillRect(0, 0, W, H); }
+
+// ---------- init + render ----------
+window.init = async () => {
+  const [cfg, words] = await Promise.all([fetch('/config/reel02_shots.json').then(r => r.json()), fetch('/audio/word_timings.json').then(r => r.json())]);
+  CFG = cfg; WORDS = words; buildChunks();
+  const pm = new THREE.PMREMGenerator(renderer), rgbe = new RGBELoader(), tl = new THREE.TextureLoader(), gl = new GLTFLoader();
+  const [warm, cool, wood, woodBump, woodRough, mg, xb] = await Promise.all([
+    rgbe.loadAsync('/assets/3d/hdri/venice_sunset_1k.hdr'), rgbe.loadAsync('/assets/3d/hdri/quarry_01_1k.hdr'),
+    tl.loadAsync('/assets/3d/textures/hardwood2_diffuse.jpg'), tl.loadAsync('/assets/3d/textures/hardwood2_bump.jpg'), tl.loadAsync('/assets/3d/textures/hardwood2_roughness.jpg'),
+    gl.loadAsync('/assets/3d/models/Michelle.glb'), gl.loadAsync('/assets/3d/models/Xbot.glb')]);
+  ENV.warm = pm.fromEquirectangular(warm).texture; ENV.cool = pm.fromEquirectangular(cool).texture;
+  scene.background = new THREE.Color('#2A1E1C');
+  buildRoom({ wood, woodBump, woodRough }); buildTech();
+  // lights
+  L.hemi = new THREE.HemisphereLight('#F4E3D3', '#5C433D', 0.3); scene.add(L.hemi);
+  L.key = new THREE.DirectionalLight('#FFC58F', 3); L.key.position.set(-2.3, 2.6, 2.3); L.key.castShadow = true;
+  Object.assign(L.key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -1, near: 0.5, far: 12 }); L.key.shadow.mapSize.set(2048, 2048); L.key.shadow.bias = -0.0004; L.key.shadow.normalBias = 0.02; L.key.shadow.radius = 4; scene.add(L.key);
+  L.fill = new THREE.DirectionalLight('#DDE6FF', 1); L.fill.position.set(2.6, 1.6, 2.2); scene.add(L.fill);
+  L.rim = new THREE.DirectionalLight('#FFB46B', 2); L.rim.position.set(0.9, 3.2, -2.6); scene.add(L.rim);
+  // character
+  michelle = mg.scene; scene.add(michelle);
+  michelle.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; if (o.material) o.material.envMapIntensity = 1.0; } if (o.isBone) bones[o.name] = o; });
+  mixer = new THREE.AnimationMixer(michelle);
+  for (const c of mg.animations) { const hp = c.tracks.find(tr => tr.name === 'mixamorigHips.position');
+    if (hp) { const v = hp.values, x0 = v[0], z0 = v[2]; for (let i = 0; i < v.length; i += 3) { v[i] = x0 + (v[i] - x0) * 0.15; v[i + 2] = z0 + (v[i + 2] - z0) * 0.15; } }
+    actions[c.name] = mixer.clipAction(c); }
+  // Xbot clips -> Michelle by per-frame world-space retargeting (the two rigs' joint axes differ)
+  XB.root = xb.scene; XB.mixer = new THREE.AnimationMixer(xb.scene); xb.scene.updateMatrixWorld(true);
+  xb.scene.traverse(o => { if (o.isBone) { XB.bones[o.name] = o; XB.rest[o.name] = o.getWorldQuaternion(new THREE.Quaternion()); } });
+  for (const c of xb.animations) { XB.actions[c.name] = XB.mixer.clipAction(c); actions[c.name] = { xbot: true, getClip: () => c }; }
+  setPose('TPose', 0); michelle.updateMatrixWorld(true);
+  // measure height from the skeleton (head top to toes): skinned-mesh bounding boxes are unreliable
+  const wy = n => { const v = new THREE.Vector3(); bones['mixamorig' + n].getWorldPosition(v); return v.y; };
+  const h0 = wy('HeadTop_End') - Math.min(wy('LeftToe_End'), wy('RightToe_End')), s = 1.64 / h0;
+  michelle.scale.multiplyScalar(s); michelle.updateMatrixWorld(true);
+  michelle.position.y -= Math.min(wy('LeftToe_End'), wy('RightToe_End')) - 0.01; michelle.updateMatrixWorld(true);
+  window.__dbg = { h0, s, head: wy('HeadTop_End'), eyes: wy('Head') };
+  michelle.traverse(o => { if (o.isBone) { MB.order.push(o); MB.rest[o.name] = o.getWorldQuaternion(new THREE.Quaternion()); MB.restLocal[o.name] = o.quaternion.clone(); } });
+  const hand = bones['mixamorigLeftHand'] || bones['mixamorigLeftForeArm']; if (hand) { hand.add(props.watch); const ws = new THREE.Vector3(); hand.getWorldScale(ws); props.watch.scale.setScalar(1 / ws.x); props.watch.position.set(0, -2, 0).multiplyScalar(1 / (ws.x * 100)); }
+  // gold sparkles for the payoff mood
+  const n = 160, pos = new Float32Array(n * 3), base = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { base[i * 3] = Math.random() * 7; base[i * 3 + 1] = 0.3 + Math.random() * 1.6; base[i * 3 + 2] = 0.45 + Math.random() * 0.7; }
+  const sc = cnv(64, 64), sg = sc.getContext('2d'), rg = sg.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(255,240,200,1)'); rg.addColorStop(0.3, 'rgba(206,165,109,0.8)'); rg.addColorStop(1, 'rgba(206,165,109,0)'); sg.fillStyle = rg; sg.fillRect(0, 0, 64, 64);
+  sparkles = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(pos, 3)), new THREE.PointsMaterial({ size: 0.035, map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+  sparkles.userData.base = base; scene.add(sparkles);
+  await document.fonts.load('800 72px Poppins'); await document.fonts.load('800 72px "Baloo Tammudu 2"', 'తెలుగు');
+  return { shots: CFG.shots.length, dbg: window.__dbg };
+};
+
+window.renderAt = (t, opts = {}) => {
+  const shot = CFG.shots.find(s => t >= s.t0 && t < s.t1) || CFG.shots[CFG.shots.length - 1], lt = t - shot.t0, n = shot.t1 - shot.t0, e = smooth(lt / n);
+  const mood = MOODS[shot.mood] || MOODS.morning; applyMood(mood, t);
+  setPose(shot.clip, (shot.clip_t0 || 0) + lt); if (shot.pose_fx) poseFx(shot.pose_fx, t); michelle.updateMatrixWorld(true);
+  // camera: dolly-in by `push` of the distance, optional slow orbit (<= 4 deg/s)
+  const c = shot.cam, P = new THREE.Vector3(...c.pos), T = new THREE.Vector3(...c.target);
+  if (shot.orbit_deg_s) P.sub(T).applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(shot.orbit_deg_s * lt)).add(T);
+  P.lerp(T, (c.push || 0.04) * e); camera.position.copy(P); camera.fov = c.fov; camera.updateProjectionMatrix(); camera.lookAt(T); camera.updateMatrixWorld(true);
+  // props
+  phoneScreen(t); const phoneOn = shot.prop_focus === 'phone' || t >= 12.4; props.phoneGlow.intensity = phoneOn ? 0.35 : 0; watchScreen(t < 12.4 ? 172 : 128);
+  // HUD panels for this shot
+  for (const h of Object.values(huds)) h.mesh.visible = false;
+  (shot.hud || []).forEach((spec, i) => { const h = hudFor(spec, shot.id + ':' + i); h.spec = spec; const k = backOut((t - spec.in_s) / 0.27);
+    // place the panel at a screen position, 1.2 m in front of the camera, with a gentle float
+    const d = 1.2, vh = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), px = vh / H;
+    const v = new THREE.Vector3((spec.scr[0] - W / 2) * px, (H / 2 - spec.scr[1]) * px + Math.sin(t * 1.6 + i) * 0.004, -d);
+    h.mesh.position.copy(camera.localToWorld(v)); h.mesh.quaternion.copy(camera.quaternion);
+    h.mesh.visible = t >= spec.in_s; h.mesh.scale.setScalar(Math.max(0.001, spec.w * px * k)); h.mesh.material.opacity = clamp((t - spec.in_s) / 0.13, 0, 1); drawPanel(h, t); });
+  bokeh.uniforms.focus.value = shot.focus || P.distanceTo(T); bokeh.uniforms.aperture.value = opts.aperture ?? 0.0025;
+  composer.render(); if (!opts.clean) { renderer.autoClear = false; renderer.clearDepth(); renderer.render(hudScene, camera); renderer.autoClear = true; }
+  // 2D composite: 3D frame + vignette + captions + spoken subtitle
+  o2.drawImage(renderer.domElement, 0, 0, W, H); if (opts.clean) return { shot: shot.id, mood: shot.mood }; vignette(0.28);
+  if (shot.transition_out === 'dip' && n - lt < 0.4) { o2.fillStyle = `rgba(0,0,0,${1 - (n - lt) / 0.4})`; o2.fillRect(0, 0, W, H); }
+  if (shot.id === 'END') { o2.fillStyle = 'rgba(21,15,16,0.7)'; o2.fillRect(0, 0, W, H); textLine([['@theunfilteredevolution', '#FFFFFF']], 46, 980); textLine([['Comment ', '#FFFFFF'], ['"DANCE"', GOLD]], 60, 1090); }
+  else { captionFor(shot, t); if (opts.subtitles !== false) subtitle(t); }
+  return { shot: shot.id, mood: shot.mood };
+};
+window.__dbgBones = (clip) => { if (clip) setPose(clip, 0.5); michelle.updateMatrixWorld(true); const r = {}; for (const n of ['Hips','Spine','Neck','Head','HeadTop_End','LeftHand','LeftFoot','LeftToe_End']) { const v = new THREE.Vector3(); bones['mixamorig' + n].getWorldPosition(v); r[n] = v.toArray().map(x => +x.toFixed(3)); } r.scale = michelle.scale.x; r.rootChildren = michelle.children.map(c => c.name + ':' + c.scale.x.toFixed(3)); return r; };
+window.__ready = true;
+</script></body></html>
