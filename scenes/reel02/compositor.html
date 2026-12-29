@@ -95,7 +95,7 @@ function textLine(parts, size, y, scale = 1, alpha = 1) {
     o2.strokeText(p[0], x, 0); o2.shadowColor = 'transparent'; o2.fillStyle = p[1]; o2.fillText(p[0], x, 0); x += ws[i]; }); o2.restore();
 }
 function buildChunks() { let cur = null;
-  for (const w of WORDS.words) { if (!cur || cur.para !== w.para || (cur.text + ' ' + w.word).length > 24) { cur = { para: w.para, words: [], text: '' }; CHUNKS.push(cur); }
+  for (const w of WORDS.words.filter(w => !CFG.meta.voice_cut_s || w.start < CFG.meta.voice_cut_s)) { if (!cur || cur.para !== w.para || (cur.text + ' ' + w.word).length > 24) { cur = { para: w.para, words: [], text: '' }; CHUNKS.push(cur); }
     cur.words.push(w); cur.text = cur.words.map(x => x.word).join(' '); }
   for (const c of CHUNKS) { c.start = c.words[0].start; c.end = c.words[c.words.length - 1].end; } }
 function subtitle(t) {
@@ -123,10 +123,10 @@ window.renderFrame = f => {
   const day1 = shot.mood === 'day1'; if (day1) { o2.fillStyle = 'rgba(20,24,40,0.18)'; o2.fillRect(0, 0, W, H); }   // cooler, darker low moment
   vignette(0.26);
   (shot.hud || []).forEach((spec, k) => panel(spec, shot.id + ':' + k, t));
-  if (shot.id === 'END') {                                       // end card: dim to Y <= 60, handle + CTA
+  if (shot.id === 'END') {                                       // end card: dim to Y <= 60, handle + follow CTA
     const a = clamp(lt / 0.4, 0, 1); o2.fillStyle = `rgba(21,15,16,${0.72 * a})`; o2.fillRect(0, 0, W, H);
-    textLine([['@theunfilteredevolution', '#FFFFFF']], 46, 960, 1, a); textLine([['Comment ', '#FFFFFF'], ['"DANCE"', GOLD]], 64, 1070, 0.85 + 0.15 * backOut((lt - 0.2) / 0.27), clamp((lt - 0.2) / 0.13, 0, 1));
-    textLine([['playlist పంపిస్తా!', GOLD]], 50, 1160, 1, clamp((lt - 0.5) / 0.2, 0, 1));
+    textLine([['@the.unfiltered.evolution', '#FFFFFF']], 46, 960, 1, a); textLine([['Follow ', '#FFFFFF'], ['చెయ్యి', GOLD]], 72, 1070, 0.85 + 0.15 * backOut((lt - 0.2) / 0.27), clamp((lt - 0.2) / 0.13, 0, 1));
+    textLine([['Part 2 coming soon', GOLD]], 50, 1170, 1, clamp((lt - 0.5) / 0.2, 0, 1));
   } else { captions(shot, t); subtitle(t); }
   // 12-frame dip to dark at the turning point (out of the shot marked transition_out: dip)
   const prev = S[i - 1];

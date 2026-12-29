@@ -8,7 +8,9 @@ cues = [(c['file'], c['at']) for s in cfg['shots'] for c in s.get('sfx', [])] + 
 ins = ['-i', f'{R}/audio/voice.mp3', '-i', f'{R}/audio/bgm.mp3']
 for f, _ in cues: ins += ['-i', f'{R}/audio/sfx/{f}']
 st = 'aformat=sample_rates=44100:channel_layouts=stereo'
-g = [f'[0]{st},apad,atrim=0:{T},asplit[v1][v2]',
+cut = cfg['meta'].get('voice_cut_s')   # voice stops here (the end card takes over)
+vtrim = f'atrim=0:{cut},afade=t=out:st={cut - 0.06}:d=0.06,' if cut else ''
+g = [f'[0]{st},{vtrim}apad,atrim=0:{T},asplit[v1][v2]',
      f'[1]{st},volume=0.6,apad,atrim=0:{T}[bg]',
      '[bg][v2]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=350[bgd]']   # music dips under the voice
 for k, (f, at) in enumerate(cues):

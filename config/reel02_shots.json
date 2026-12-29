@@ -2,8 +2,8 @@
  "_about": "Reel 02 'Dance + Tech = My Fitness'. Shot list for scenes/reel02/scene.html. Times are seconds on the final timeline (voice starts at 1.0 s). Cuts are snapped to the bgm beat grid (120 BPM, first beat 0.441 s). Camera: pos/target in metres, fov = vertical degrees. Character stands at the origin facing +z. HUD panels: scr = centre in output pixels (1080x1920), w = width in pixels; drawn sharp on top of the 3D frame after depth of field.",
  "meta": {
   "fps": 30,
-  "total_s": 46.5,
-  "end_card_from_s": 42.941,
+  "total_s": 44.5,
+  "end_card_from_s": 40.941,
   "beat_s": 0.5,
   "first_beat_s": 0.441,
   "character": "Michelle",
@@ -12,7 +12,8 @@
    "S05",
    "S12",
    "S16"
-  ]
+  ],
+  "voice_cut_s": 39.48
  },
  "shots": [
   {
@@ -801,7 +802,7 @@
   {
    "id": "S17",
    "t0": 38.941,
-   "t1": 42.941,
+   "t1": 40.941,
    "type": "close-up",
    "mood": "payoff",
    "clip": "agree",
@@ -826,11 +827,11 @@
     "lines": [
      [
       [
-       "Comment ",
+       "ఈ రోజే ",
        "#FFFFFF"
       ],
       [
-       "\"DANCE\"",
+       "మొదలుపెట్టు",
        "#CEA56D"
       ]
      ]
@@ -840,8 +841,8 @@
   },
   {
    "id": "END",
-   "t0": 42.941,
-   "t1": 46.5,
+   "t0": 40.941,
+   "t1": 44.5,
    "type": "end_card",
    "mood": "payoff",
    "clip": "idle",

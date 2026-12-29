@@ -1,6 +1,6 @@
 # unfiltered-evolution-reels
 
-Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@theunfilteredevolution**: AI motivation, glow-up and Telugu stories.
+Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.unfiltered.evolution**: AI motivation, glow-up and Telugu stories.
 
 | Reel | Status | Where |
 |---|---|---|
