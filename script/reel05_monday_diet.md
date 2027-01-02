@@ -51,3 +51,8 @@ Monday: snooze, biryani, repeat 😴
 - Cover: the "Sunday night" hook frame. Turn on **AI info**.
 - Music only: you can add the voiceover or a trending sound in the Instagram editor, or send a voice file to be mixed in.
 - Rebuild: `node scenes/reel05/render.js renders/reel05_silent.mp4`, then `python3 scenes/reel05/mix_audio.py renders/reel05_silent.mp4 final/reel05_monday_diet.mp4 [voice.mp3] [offset_s]`.
+
+## Lady version (the one to post): `final/reel05_monday_diet_lady.mp4`
+The same story, text, timing and caption, drawn with a new code-made 2D anime lady (`scenes/lady/lady.js`, no AI images, no credits): long braid, jasmine, bindi, mint kurti. She blinks, breathes and sways, and her expression changes per scene:
+determined with fists (Sunday night, bedroom with mirror and lamp) → sleepy with zZz and a ringing 5:30 alarm → happy with a glowing biryani order on her phone, floating 😋🍗🤤 → crying with moving tears by a rainy window → shy 🙈 at a calendar of crossed-out Mondays, then determined → walking with a bob on a sunrise terrace → slimmer, arms up in joy with sparkles.
+Rebuild: `node scenes/reel05/render_lady.js renders/reel05_lady_silent.mp4`, then `python3 scenes/reel05/mix_audio.py renders/reel05_lady_silent.mp4 final/reel05_monday_diet_lady.mp4`.

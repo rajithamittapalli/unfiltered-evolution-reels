@@ -1,0 +1,369 @@
+{
+ "_about": "Reel 05, lady version (20.5 s, music only): the same 'Monday nunchi diet' story and timing as reel05_shots.json, drawn with the code-made anime lady (scenes/lady/lady.js). scene = background; expr/pose/full = her expression, arm pose and body fullness; keys = expression changes at an absolute time.",
+ "meta": {
+  "fps": 30,
+  "total_s": 20.5,
+  "end_card_from_s": 15.941
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t0": 0.0,
+   "t1": 2.941,
+   "fx": [],
+   "day": "Sunday night",
+   "caption": {
+    "y": 360,
+    "size": 84,
+    "lines": [
+     [
+      [
+       "‘రేపు ",
+       "#FFFFFF"
+      ],
+      [
+       "Monday",
+       "#CEA56D"
+      ],
+      [
+       " నుంచి",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "diet!’ 😤",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.2
+    }
+   ],
+   "scene": "mirror_night",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.75
+  },
+  {
+   "id": "S2",
+   "t0": 2.941,
+   "t1": 4.941,
+   "fx": [],
+   "day": "Monday 5:30 AM",
+   "caption": {
+    "y": 360,
+    "size": 104,
+    "lines": [
+     [
+      [
+       "Snooze… ",
+       "#FFFFFF"
+      ],
+      [
+       "😴",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 3.1
+    }
+   ],
+   "scene": "alarm_dawn",
+   "expr": "sleepy",
+   "pose": "down",
+   "full": 0.75
+  },
+  {
+   "id": "S3",
+   "t0": 4.941,
+   "t1": 6.941,
+   "fx": [
+    "phone_glow"
+   ],
+   "day": "Monday night",
+   "caption": {
+    "y": 360,
+    "size": 92,
+    "lines": [
+     [
+      [
+       "Biryani ",
+       "#CEA56D"
+      ],
+      [
+       "order 📱🍗",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 4.79
+    }
+   ],
+   "scene": "phone_night",
+   "expr": "happy",
+   "pose": "phone",
+   "full": 0.75
+  },
+  {
+   "id": "S4",
+   "t0": 6.941,
+   "t1": 8.941,
+   "fx": [],
+   "day": "Tuesday",
+   "caption": {
+    "y": 360,
+    "size": 84,
+    "lines": [
+     [
+      [
+       "‘నాకు weight ",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "తగ్గదు’ 😭",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 6.79
+    }
+   ],
+   "scene": "rain_cry",
+   "expr": "cry",
+   "pose": "wipe",
+   "full": 0.75
+  },
+  {
+   "id": "S5",
+   "t0": 8.941,
+   "t1": 11.941,
+   "fx": [],
+   "caption": {
+    "y": 340,
+    "size": 80,
+    "line_at": [
+     9.1,
+     10.3
+    ],
+    "lines": [
+     [
+      [
+       "నేను కూడా ఇలానే 🙈",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Monday కోసం wait ఆపేశా",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 8.79
+    }
+   ],
+   "scene": "calendar",
+   "expr": "shy",
+   "pose": "shy",
+   "full": 0.75,
+   "keys": [
+    {
+     "at": 10.3,
+     "expr": "determined",
+     "pose": "fists"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "t0": 11.941,
+   "t1": 13.941,
+   "fx": [
+    "sun_glow"
+   ],
+   "day": "Day 1 = ఈ రోజే",
+   "caption": {
+    "y": 1480,
+    "size": 92,
+    "lines": [
+     [
+      [
+       "10 min ",
+       "#CEA56D"
+      ],
+      [
+       "walk చాలు 🚶‍♀️",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 11.79
+    }
+   ],
+   "scene": "terrace",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.45
+  },
+  {
+   "id": "S7",
+   "t0": 13.941,
+   "t1": 15.941,
+   "fx": [
+    "sparkles"
+   ],
+   "caption": {
+    "y": 360,
+    "size": 104,
+    "lines": [
+     [
+      [
+       "82 → ",
+       "#FFFFFF"
+      ],
+      [
+       "50 kg",
+       "#CEA56D"
+      ],
+      [
+       " 💜",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 13.941
+    }
+   ],
+   "scene": "sparkle",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05
+  },
+  {
+   "id": "END",
+   "t0": 15.941,
+   "t1": 20.5,
+   "fx": [
+    "sparkles"
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.15,
+      "y": 800,
+      "size": 64,
+      "parts": [
+       [
+        "‘Monday నుంచి diet’ అనే",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 0.5,
+      "y": 920,
+      "size": 88,
+      "pop": true,
+      "parts": [
+       [
+        "friend ని ",
+        "#FFFFFF"
+       ],
+       [
+        "TAG",
+        "#CEA56D"
+       ],
+       [
+        " చెయ్యి 😂",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.3,
+      "y": 1040,
+      "size": 56,
+      "parts": [
+       [
+        "🔁 Share చెయ్యి",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 2.2,
+      "y": 1200,
+      "size": 84,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యి",
+        "#CEA56D"
+       ],
+       [
+        " 💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 2.6,
+      "y": 1300,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 18.2
+    }
+   ],
+   "scene": "sparkle",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05
+  }
+ ]
+}

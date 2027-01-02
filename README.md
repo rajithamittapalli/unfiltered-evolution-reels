@@ -8,7 +8,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 | **02: Dance + Tech = My Fitness** (46.5 s, Telugu + English voiceover) | Script, voice, music, SFX, word timings, shot list and 3D scene done. Hero images pending. | `script/script.txt`, `audio/`, `config/SHOTS.md`, `config/reel02_*.json`, `scenes/reel02/` |
 | **03: 82 → 50 kg, my real routine** (28 s, ElevenLabs voiceover) | Done: `final/reel03_with_voice.mp4`. | `script/reel03_real_routine.md`, `config/reel03_shots.json`, `scenes/reel03/` |
 | **04: 30 days challenge** (35 s, ElevenLabs voiceover) | Done: `final/reel04_30day_challenge.mp4`. | `script/reel04_30day_challenge.md`, `config/reel04_shots.json`, `scenes/reel04/` |
-| **05: Monday నుంచి diet** (20.5 s, music only) | Done: `final/reel05_monday_diet.mp4`. | `script/reel05_monday_diet.md`, `config/reel05_shots.json`, `scenes/reel05/` |
+| **05: Monday నుంచి diet** (20.5 s, music only) | Done: `final/reel05_monday_diet_lady.mp4` (code-drawn anime lady) and a stills version. | `script/reel05_monday_diet.md`, `config/reel05_*.json`, `scenes/reel05/`, `scenes/lady/` |
 
 ## Rules
 - `config/STYLE.md`: camera, light, palette, caption and audio rules measured from two reference reels.
