@@ -179,8 +179,11 @@ window.drawLady = (g, o) => {
   g.restore();
   for (const [side, sh, el, hand] of arms) arm(g, o, side, sh, el, hand);
   const hand = o.pose === 'snack' || o.pose === 'plate' ? [76, 150 + Math.sin(o.t * 7) * 8] : null;
-  if (o.pose === 'plate') { g.save(); g.translate(-150, 430); g.beginPath(); g.ellipse(0, 0, 170, 55, 0, 0, 7); fillStroke(g, '#F4F4F2', 6); g.beginPath(); g.ellipse(0, -10, 120, 60, 0, Math.PI, 0); fillStroke(g, '#F2B25C', 5);
-    g.fillStyle = '#FFF3D0'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(-95 + (i * 37) % 190, -20 - (i * 23) % 50, 7, 3, i, 0, 7); g.fill(); } g.fillStyle = '#4E8F5A'; g.beginPath(); g.arc(40, -50, 10, 0, 7); g.fill(); g.restore();
+  if (o.pose === 'plate') { const hp = o.heap ?? 1, dw = 120 * Math.min(1.3, Math.max(0.55, hp)), dh = 60 * hp; g.save(); g.translate(-150, 430); g.scale(o.plate_s || 1, o.plate_s || 1);
+    g.beginPath(); g.ellipse(0, 0, 170, 55, 0, 0, 7); fillStroke(g, '#F4F4F2', 6); g.beginPath(); g.ellipse(0, -10, dw, dh, 0, Math.PI, 0); fillStroke(g, '#F2B25C', 5);
+    g.fillStyle = '#FFF3D0'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse((-95 + (i * 37) % 190) * dw / 120, -14 - ((i * 23) % 50) * dh / 60, 7, 3, i, 0, 7); g.fill(); } g.fillStyle = '#4E8F5A'; g.beginPath(); g.arc(40 * dw / 120, -10 - 40 * dh / 60, 10, 0, 7); g.fill();
+    const pile = ['🍗', '🫓', '🍬', '🍗', '🍛', '🍩', '🍗'], px = [-60, 60, 0, -38, 38, 0, 0], py = [0.3, 0.3, 0.55, 0.72, 0.72, 0.92, 1.1], np = Math.min(pile.length, Math.floor(Math.max(0, hp - 1.2) * 3.6));
+    g.font = '84px "Noto Color Emoji"'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let i = 0; i < np; i++) g.fillText(pile[i], px[i] * dw / 120, -10 - dh * py[i]); g.restore();
     arm(g, o, 'L', [-262, 330], [-250, 520], [-150, 470]); }
   if (hand && o.item === 'leg') { g.font = '130px "Noto Color Emoji"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(hand[0] + 20, hand[1] - 40); g.rotate(-0.3); g.font = '100px "Noto Color Emoji"'; g.fillText('🍗', 0, 0); g.restore(); }
   if (hand && o.item === 'samosa') { g.save(); g.translate(hand[0] + 30, hand[1] - 10); g.rotate(0.5); g.scale(0.62, 0.62); path(g, [[0, -80], [75, 55], [-75, 55]]); fillStroke(g, '#E0A448', 6); g.strokeStyle = '#B87A2A'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -60); g.lineTo(-20, 40); g.stroke(); g.restore(); }
