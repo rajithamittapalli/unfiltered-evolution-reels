@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Poppins;font-weight:800;src:url(/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2) format('woff2');}
+html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+// Highlight covers, 1080x1920 story size. Instagram crops the centre to a circle, so everything sits inside a 760 px circle.
+const C = document.getElementById('c'), g = C.getContext('2d'), W = 1080, H = 1920, GOLD = '#CEA56D', LAV = '#A46E94', INK = '#150F10';
+const F = (s, w = 800) => `${w} ${s}px Poppins, "Noto Color Emoji"`;
+window.draw = (icon, word) => {
+  const bg = g.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 1100); bg.addColorStop(0, '#C79BBA'); bg.addColorStop(0.55, LAV); bg.addColorStop(1, '#5E3A55');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.arc(W / 2, H / 2, 350, 0, 7); g.lineWidth = 14; g.strokeStyle = GOLD; g.stroke();
+  g.beginPath(); g.arc(W / 2, H / 2, 318, 0, 7); g.fillStyle = 'rgba(21,15,16,0.22)'; g.fill();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = F(icon.length > 3 ? 150 : 230); g.fillStyle = '#FFFFFF'; g.shadowColor = 'rgba(21,15,16,0.4)'; g.shadowBlur = 20; g.fillText(icon, W / 2, H / 2 - (word ? 55 : 0));
+  if (word) { g.font = F(word.length > 7 ? 74 : 92); g.fillStyle = GOLD; g.fillText(word, W / 2, H / 2 + 150); }
+  g.shadowBlur = 0; return C.toDataURL('image/png');
+};
+window.ready = async () => { await document.fonts.load('800 72px Poppins'); await document.fonts.load('72px "Noto Color Emoji"', '🦋'); };
+</script></body></html>
