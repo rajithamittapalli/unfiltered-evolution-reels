@@ -1,0 +1,760 @@
+{
+ "_about": "Reel 09 'Day 2': the creator's anime mirror-selfie image (assets/characters/day2_mirror_selfie.jpg, kept out of the repo) in the photo shots, and the code-drawn 'stripes' girl (the same look, in a striped cardigan) in the acting shots. Voice: audio/reel09_voice_tight.wav from 0.2 s. Cue times read from the original file's pauses and mapped to the tight file.",
+ "meta": {
+  "fps": 30,
+  "total_s": 43.07,
+  "end_card_from_s": 36.3,
+  "voice": "audio/reel09_voice_tight.wav",
+  "voice_offset_s": 0.2,
+  "char": "stripes"
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t0": 0.0,
+   "t1": 2.78,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.24
+    }
+   ],
+   "day": "Day 2 ✨",
+   "caption": {
+    "y": 1500,
+    "size": 80,
+    "line_at": [
+     0.24,
+     1.25
+    ],
+    "lines": [
+     [
+      [
+       "DAY 2! ",
+       "#CEA56D"
+      ],
+      [
+       "✨",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "నిన్న ",
+       "#FFFFFF"
+      ],
+      [
+       "Day 1",
+       "#CEA56D"
+      ],
+      [
+       " complete చేశా! ✅",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "t0": 2.78,
+   "t1": 4.88,
+   "scene": "room_day",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 2.77
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 84,
+    "line_at": [
+     2.87,
+     3.86
+    ],
+    "lines": [
+     [
+      [
+       "ఈ రోజు ఇంకా ",
+       "#FFFFFF"
+      ],
+      [
+       "strong",
+       "#CEA56D"
+      ],
+      [
+       " గా",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "start చేస్తా! 💪",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "t0": 4.88,
+   "t1": 8.57,
+   "scene": "alarm_dawn",
+   "expr": "determined",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 4.88
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 6.75
+    }
+   ],
+   "day": "Day 2 · 7:00 AM",
+   "caption": {
+    "y": 350,
+    "size": 78,
+    "line_at": [
+     4.96,
+     7.24
+    ],
+    "lines": [
+     [
+      [
+       "కానీ bed నుంచి లేవగానే…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "కాళ్లు ",
+       "#FFFFFF"
+      ],
+      [
+       "full pain!",
+       "#CEA56D"
+      ],
+      [
+       " 😫",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 5.49,
+     "expr": "shock",
+     "pose": "down"
+    },
+    {
+     "at": 7.24,
+     "expr": "cry",
+     "pose": "down"
+    }
+   ],
+   "shake_at": 6.75,
+   "clock": [
+    {
+     "at": 0.2,
+     "txt": "7:00"
+    }
+   ],
+   "props": [
+    {
+     "emoji": "💥",
+     "at": 7.24,
+     "x": 300,
+     "y": 1620,
+     "size": 150
+    },
+    {
+     "emoji": "💥",
+     "at": 7.38,
+     "x": 780,
+     "y": 1640,
+     "size": 150
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "t0": 8.57,
+   "t1": 11.47,
+   "scene": "stairs",
+   "expr": "sad",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 8.52
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     9.22,
+     10.32
+    ],
+    "lines": [
+     [
+      [
+       "Stairs దిగాలంటే… 😂",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Baby",
+       "#CEA56D"
+      ],
+      [
+       " లా ఒక్కో step! 👶",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "props": [
+    {
+     "emoji": "👶",
+     "at": 10.32,
+     "x": 860,
+     "y": 1500,
+     "size": 180
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "t0": 11.47,
+   "t1": 13.02,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 12.4
+    }
+   ],
+   "caption": {
+    "y": 1560,
+    "size": 78,
+    "line_at": [
+     11.55
+    ],
+    "lines": [
+     [
+      [
+       "Mirror ముందు ",
+       "#FFFFFF"
+      ],
+      [
+       "selfie",
+       "#CEA56D"
+      ],
+      [
+       " తీశా 🤳",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "flash_at": 12.4
+  },
+  {
+   "id": "S6",
+   "t0": 13.02,
+   "t1": 15.92,
+   "scene": "compare",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 13.02
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 15.0
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 70,
+    "line_at": [
+     13.1
+    ],
+    "lines": [
+     [
+      [
+       "నిన్న photo… ",
+       "#FFFFFF"
+      ],
+      [
+       "ఈ రోజు photo…",
+       "#CEA56D"
+      ],
+      [
+       " 🤔",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "right_at": 14.05,
+   "stamp": {
+    "at": 15.0,
+    "text": "SAME TO SAME! 😂"
+   }
+  },
+  {
+   "id": "S7",
+   "t0": 15.92,
+   "t1": 18.04,
+   "scene": "rain_cry",
+   "expr": "sad",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 15.92
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     16.0,
+     16.9
+    ],
+    "lines": [
+     [
+      [
+       "Motivation",
+       "#CEA56D"
+      ],
+      [
+       " ఎక్కడ పోయిందో",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "తెలియదు 😞",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "mood": "low",
+   "keys": [
+    {
+     "at": 17.77,
+     "expr": "cry",
+     "pose": "wipe"
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "t0": 18.04,
+   "t1": 22.26,
+   "scene": "room_day",
+   "expr": "suspicious",
+   "pose": "phone",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 18.04
+    },
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 18.13
+    }
+   ],
+   "day": "Friend calling 📞",
+   "caption": {
+    "y": 350,
+    "size": 70,
+    "line_at": [
+     19.07,
+     21.12
+    ],
+    "lines": [
+     [
+      [
+       "‘ఈ రోజు ",
+       "#FFFFFF"
+      ],
+      [
+       "skip",
+       "#CEA56D"
+      ],
+      [
+       " చెయ్, రేపు చేద్దాం’",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "చాలా ",
+       "#FFFFFF"
+      ],
+      [
+       "tempting",
+       "#CEA56D"
+      ],
+      [
+       " గా ఉంది! 😏",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 20.64,
+     "expr": "happy",
+     "pose": "phone"
+    }
+   ],
+   "phone": {
+    "emoji": "📞",
+    "text": "FRIEND",
+    "c0": "#7CD992",
+    "c1": "#2E9E58"
+   }
+  },
+  {
+   "id": "S9",
+   "t0": 22.26,
+   "t1": 23.75,
+   "scene": "room_day",
+   "expr": "smile",
+   "pose": "shy",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 22.26
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 84,
+    "line_at": [
+     22.34
+    ],
+    "lines": [
+     [
+      [
+       "కానీ ఒక ",
+       "#FFFFFF"
+      ],
+      [
+       "నిజం",
+       "#CEA56D"
+      ],
+      [
+       " చెప్పనా? 🤫",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 23.08,
+     "expr": "smile",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "t0": 23.75,
+   "t1": 27.67,
+   "scene": "terrace",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 23.75
+    }
+   ],
+   "day": "నిజం 💡",
+   "list": {
+    "y": 1180,
+    "check": false,
+    "items": [
+     "Day 1 = easy 😌",
+     "అందరూ start చేస్తారు 🏁",
+     "Day 2 = అసలు test! 🔥"
+    ],
+    "times": [
+     23.83,
+     24.87,
+     25.95
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "t0": 27.67,
+   "t1": 32.18,
+   "scene": "terrace",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 27.66
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 68,
+    "line_at": [
+     27.75,
+     29.68
+    ],
+    "lines": [
+     [
+      [
+       "Pain అంటే ",
+       "#FFFFFF"
+      ],
+      [
+       "body మారుతోంది",
+       "#CEA56D"
+      ],
+      [
+       " 💪",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Slow గా అయినా, చిన్న walk అయినా… ",
+       "#FFFFFF"
+      ],
+      [
+       "చాలు!",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "t0": 32.18,
+   "t1": 36.3,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 33.98
+    }
+   ],
+   "caption": {
+    "y": 1560,
+    "size": 72,
+    "line_at": [
+     32.26,
+     33.98
+    ],
+    "lines": [
+     [
+      [
+       "నేను ",
+       "#FFFFFF"
+      ],
+      [
+       "Day 2",
+       "#CEA56D"
+      ],
+      [
+       " కి వెళ్లా కాబట్టే…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఈ రోజు ",
+       "#FFFFFF"
+      ],
+      [
+       "Day 365",
+       "#CEA56D"
+      ],
+      [
+       " చూశా! 💜",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "daybadge": {
+    "from": 2,
+    "to": 365,
+    "t0": 33.98,
+    "t1": 35.67,
+    "y": 1290
+   }
+  },
+  {
+   "id": "END",
+   "t0": 36.3,
+   "t1": 43.07,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 39.88
+    }
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.09,
+      "y": 740,
+      "size": 78,
+      "pop": true,
+      "parts": [
+       [
+        "నువ్వు ",
+        "#FFFFFF"
+       ],
+       [
+        "Day 2",
+        "#CEA56D"
+       ],
+       [
+        " కి వచ్చావా? 🤔",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.41,
+      "y": 870,
+      "size": 62,
+      "parts": [
+       [
+        "Comment లో ",
+        "#FFFFFF"
+       ],
+       [
+        "\"DAY 2\"",
+        "#CEA56D"
+       ],
+       [
+        " type చెయ్యి 👇",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 2.73,
+      "y": 990,
+      "size": 54,
+      "parts": [
+       [
+        "🔁 Share చెయ్యి",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 3.58,
+      "y": 1150,
+      "size": 72,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యటం మర్చిపోకు",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 4.59,
+      "y": 1265,
+      "size": 96,
+      "pop": true,
+      "parts": [
+       [
+        "బిగిలు! 😎💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 4.76,
+      "y": 1390,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
