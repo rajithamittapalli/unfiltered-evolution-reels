@@ -57,19 +57,21 @@ function dayPill(shot, t) {
 function captions(shot, t) {
   if (!shot.caption) return;
   const lt = t - shot.t0, n = shot.t1 - shot.t0, next = CFG.shots[CFG.shots.indexOf(shot) + 1];
-  const cont = shot.cont, holdOut = shot.hold_caption && next && next.cont;
-  const a = Math.min(cont ? 1 : clamp((lt - 0.12) / 0.13, 0, 1), holdOut ? 1 : clamp((n - 0.15 - lt) / 0.15, 0, 1));
-  const sc = cont ? 1 : 0.85 + 0.15 * backOut((lt - 0.12) / 0.267), c = shot.caption;
-  c.lines.forEach((ln, i) => textLine(ln, c.size, c.y + i * c.size * 1.2, sc, a));
+  const cont = shot.cont, holdOut = shot.hold_caption && next && next.cont, c = shot.caption;
+  const aOut = holdOut ? 1 : clamp((n - 0.15 - lt) / 0.15, 0, 1), aIn = cont ? 1 : clamp((lt - 0.12) / 0.13, 0, 1);
+  const sc0 = cont ? 1 : 0.85 + 0.15 * backOut((lt - 0.12) / 0.267);
+  c.lines.forEach((ln, i) => { const at = c.line_at ? c.line_at[i] : null;   // a line can wait for its spoken word
+    const a = at == null ? Math.min(aIn, aOut) : Math.min(aOut, clamp((t - at) / 0.13, 0, 1)), sc = at == null ? sc0 : 0.85 + 0.15 * backOut((t - at) / 0.267);
+    textLine(ln, c.size, c.y + i * c.size * 1.2, sc, a); });
 }
 function mealList(shot, t) {
   const L = shot.list; if (!L) return; const lt = t - shot.t0, n = shot.t1 - shot.t0, fade = clamp((n - 0.15 - lt) / 0.15, 0, 1);
-  const a0 = clamp((t - L.in_s + 0.25) / 0.25, 0, 1) * fade; if (a0 <= 0) return;
+  const a0 = clamp((t - (L.times ? L.times[0] : L.in_s) + 0.6) / 0.25, 0, 1) * fade; if (a0 <= 0) return;
   const x = 110, w = W - 220, rowH = 150, h = 60 + rowH * L.items.length;
   o2.save(); o2.globalAlpha = a0; o2.shadowColor = GOLD; o2.shadowBlur = 28; o2.strokeStyle = GOLD; o2.lineWidth = 6;
   const bg = o2.createLinearGradient(0, L.y, 0, L.y + h); bg.addColorStop(0, 'rgba(21,15,16,0.78)'); bg.addColorStop(1, 'rgba(21,15,16,0.6)');
   o2.beginPath(); o2.roundRect(x, L.y, w, h, 44); o2.fillStyle = bg; o2.fill(); o2.stroke(); o2.restore();
-  L.items.forEach((it, i) => { const ti = L.in_s + i * L.step_s, k = clamp((t - ti) / 0.2, 0, 1); if (k <= 0) return;
+  L.items.forEach((it, i) => { const ti = L.times ? L.times[i] : L.in_s + i * L.step_s, k = clamp((t - ti) / 0.2, 0, 1); if (k <= 0) return;
     const y = L.y + 30 + rowH * (i + 0.5); o2.save(); o2.globalAlpha = k * fade; o2.translate((1 - easeOut(k)) * 60, 0);
     o2.font = font(62); o2.textBaseline = 'middle'; o2.fillStyle = '#FFFFFF'; o2.textAlign = 'left';
     if (L.check) { const bx = x + 60, c = clamp((t - ti - 0.2) / 0.2, 0, 1); o2.lineWidth = 6; o2.strokeStyle = GOLD; o2.beginPath(); o2.roundRect(bx, y - 30, 60, 60, 14); o2.stroke();

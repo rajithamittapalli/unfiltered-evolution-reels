@@ -1,7 +1,9 @@
 # Reel 04: "నాతో 30 days challenge" (join-me habit challenge)
-**Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** 21 s, music only · **File:** `final/reel04_30day_challenge.mp4`
+**Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** 35.3 s, ElevenLabs voiceover (`audio/reel04_voice.mp3`) + music · **File:** `final/reel04_30day_challenge.mp4`
 **Inspired by** a Day 1 → Day 30 habit reel (its strength: one keyword to comment, which brought 367 comments). Nothing is copied: our own girl, stills, text, checklist and story.
 **Honest framing:** 30 days builds the habit; the reel never claims a big weight loss in 30 days.
+
+Times below are the first, music-only cut (21 s). The voiced cut (35.3 s) keeps the same shots and text, retimed so every caption line, checklist tick and end-card line appears on its spoken phrase (from the 21 pauses in the voice file, voice from 0.2 s); see `config/reel04_shots.json`.
 
 | Time (s) | Still | Badge | On-screen text |
 |---|---|---|---|
@@ -51,5 +53,5 @@ Hii 💜 Challenge లో join అయినందుకు thanks! నీ 30 day
 ## Post
 - Suggested slot: **Tue 5 Jan 2027, 7:30 PM IST** (Reel 03 on Sun 3 Jan, the dance reel on Mon 4 Jan).
 - Cover: the Day 1 hook frame at 1.0 s. Turn on **AI info**.
-- Music-only: you can swap in a trending sound in the Instagram editor (keep it at about the same volume).
-- Rebuild: `node scenes/reel04/render.js renders/reel04_silent.mp4`, then `python3 scenes/reel04/mix_audio.py renders/reel04_silent.mp4 final/reel04_30day_challenge.mp4`.
+- It has a voiceover now: don't add another voice or a trending sound on top.
+- Rebuild: `node scenes/reel04/render.js renders/reel04_silent.mp4`, then `python3 scenes/reel04/mix_audio.py renders/reel04_silent.mp4 final/reel04_30day_challenge.mp4 audio/reel04_voice.mp3 0.2`.

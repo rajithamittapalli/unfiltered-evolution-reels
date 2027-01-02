@@ -1,40 +1,497 @@
 {
- "_about": "Reel 04 (21 s, music only): a join-me 30-day habit challenge, inspired by (not copied from) a Day 1 -> Day 30 reel. Stills of the same girl; cuts on the 120 BPM beat of audio/bgm.mp3 (first beat 0.441 s). day = pill badge at the top; caption = main text; list = checklist that ticks item by item; end.lines = end-card text with its cue time (s after the END cut). Honest framing: 30 days builds the habit, the weight takes longer.",
- "meta": {"fps": 30, "total_s": 21.0, "end_card_from_s": 16.441},
+ "_about": "Reel 04 (35.3 s, ElevenLabs voiceover from 0.2 s; each phrase found from the pauses in the voice file): a join-me 30-day habit challenge, inspired by (not copied from) a Day 1 -> Day 30 reel. Stills of the same girl; cuts on the 120 BPM beat of audio/bgm.mp3 (first beat 0.441 s). day = pill badge at the top; caption = main text; list = checklist that ticks item by item; end.lines = end-card text with its cue time (s after the END cut). Honest framing: 30 days builds the habit, the weight takes longer. line_at / list.times = absolute times a caption line or checklist item appears, on the spoken word.",
+ "meta": {
+  "fps": 30,
+  "total_s": 35.3,
+  "end_card_from_s": 28.0,
+  "voice": "audio/reel04_voice.mp3",
+  "voice_offset_s": 0.2
+ },
  "shots": [
-  {"id": "S1", "t0": 0.0, "t1": 2.941, "image": "assets/stills/S01_hook_mirror.png", "focus": [0.62, 0.42], "zoom": 1.0, "pan": [-0.008, 0], "fx": [], "mood": "low", "day": "Day 1",
-   "caption": {"y": 360, "size": 84, "lines": [[["నాతో ", "#FFFFFF"], ["30 days", "#CEA56D"]], [["challenge చేస్తావా? 👀", "#FFFFFF"]]]},
-   "sfx": [{"file": "chime_smartwatch.mp3", "at": 0.2}]},
-  {"id": "S2", "t0": 2.941, "t1": 6.941, "image": "assets/stills/S07_calendar_insert.png", "focus": [0.55, 0.42], "zoom": 1.15, "pan": [0, -0.006], "fx": [], "dim": 0.35,
-   "caption": {"y": 330, "size": 80, "lines": [[["రోజూ ", "#FFFFFF"], ["ఈ 4 మాత్రమే", "#CEA56D"]]]},
-   "list": {"y": 560, "in_s": 3.3, "step_s": 0.75, "check": true, "items": ["20 min walk 🚶‍♀️", "3 L నీళ్లు 💧", "ఇంటి భోజనం 🍛", "Sugar కి bye 🍬"]},
-   "sfx": [{"file": "whoosh.mp3", "at": 2.79}]},
-  {"id": "S3", "t0": 6.941, "t1": 7.941, "image": "assets/stills/S03_alarm_insert.png", "focus": [0.5, 0.5], "zoom": 1.1, "pan": [0.006, 0], "fx": [], "day": "Day 3",
-   "caption": {"y": 1480, "size": 96, "lines": [[["5:30 AM ", "#CEA56D"], ["⏰", "#FFFFFF"]]]},
-   "sfx": [{"file": "whoosh.mp3", "at": 6.79}]},
-  {"id": "S4", "t0": 7.941, "t1": 9.441, "image": "assets/stills/S04_terrace_walk_lowangle.png", "focus": [0.5, 0.4], "zoom": 1.05, "pan": [0, -0.008], "fx": ["sun_glow"], "day": "Day 7",
-   "caption": {"y": 1480, "size": 92, "lines": [[["20 min ", "#CEA56D"], ["walk", "#FFFFFF"]]]},
-   "sfx": [{"file": "whoosh.mp3", "at": 7.79}]},
-  {"id": "S5", "t0": 9.441, "t1": 10.941, "image": "assets/stills/S05_night_turning_point.png", "focus": [0.55, 0.32], "zoom": 1.05, "pan": [0.006, 0], "fx": ["phone_glow"], "mood": "low", "day": "Day 12",
-   "caption": {"y": 1480, "size": 76, "lines": [[["Skip చేయాలనిపించింది 😮‍💨", "#FFFFFF"]], [["కానీ చేశా", "#CEA56D"]]]},
-   "sfx": [{"file": "whoosh.mp3", "at": 9.29}]},
-  {"id": "S6", "t0": 10.941, "t1": 12.441, "image": "assets/stills/S08_measuring_tape.png", "focus": [0.5, 0.45], "zoom": 1.1, "pan": [0, 0.006], "fx": [], "day": "Day 21",
-   "caption": {"y": 330, "size": 88, "lines": [[["Body ", "#FFFFFF"], ["మారుతోంది 😳", "#CEA56D"]]]},
-   "sfx": [{"file": "whoosh.mp3", "at": 10.79}]},
-  {"id": "S7", "t0": 12.441, "t1": 14.441, "image": "assets/stills/S09_mirror_side_check.png", "focus": [0.66, 0.4], "zoom": 1.15, "pan": [-0.006, 0], "fx": [], "day": "Day 30",
-   "caption": {"y": 330, "size": 80, "lines": [[["30 days లో ", "#FFFFFF"], ["weight కాదు,", "#FFFFFF"]], [["habit మారింది 💜", "#CEA56D"]]]},
-   "hold_caption": true, "sfx": [{"file": "sparkle_reveal.mp3", "at": 12.441}]},
-  {"id": "S8", "t0": 14.441, "t1": 16.441, "image": "assets/stills/S10_cheer_sparkles.png", "focus": [0.7, 0.4], "zoom": 1.05, "pan": [0, -0.006], "fx": ["sparkles"], "day": "Day 30", "cont": true,
-   "caption": {"y": 330, "size": 80, "lines": [[["30 days లో ", "#FFFFFF"], ["weight కాదు,", "#FFFFFF"]], [["habit మారింది 💜", "#CEA56D"]]]},
-   "sfx": []},
-  {"id": "END", "t0": 16.441, "t1": 21.0, "image": "assets/stills/S10_cheer_sparkles.png", "focus": [0.7, 0.4], "zoom": 1.08, "pan": [0, 0], "fx": ["sparkles"],
-   "end": {"lines": [
-     {"at": 0.15, "y": 820, "size": 72, "pop": true, "parts": [["Join అవుతావా? ", "#FFFFFF"], ["🙋‍♀️", "#FFFFFF"]]},
-     {"at": 0.9, "y": 960, "size": 92, "pop": true, "parts": [["Comment ", "#FFFFFF"], ["\"30\"", "#CEA56D"]]},
-     {"at": 1.4, "y": 1070, "size": 50, "parts": [["Checklist DM లో పంపిస్తా 📩", "#CEA56D"]]},
-     {"at": 2.2, "y": 1220, "size": 84, "pop": true, "parts": [["Follow ", "#FFFFFF"], ["చెయ్యి", "#CEA56D"], [" 💜", "#FFFFFF"]]},
-     {"at": 2.6, "y": 1320, "size": 46, "parts": [["@the.unfiltered.evolution", "#FFFFFF"]]}
-   ]},
-   "sfx": [{"file": "sparkle_reveal.mp3", "at": 17.35}]}
+  {
+   "id": "S1",
+   "t0": 0.0,
+   "t1": 2.95,
+   "image": "assets/stills/S01_hook_mirror.png",
+   "focus": [
+    0.62,
+    0.42
+   ],
+   "zoom": 1.0,
+   "pan": [
+    -0.008,
+    0
+   ],
+   "fx": [],
+   "mood": "low",
+   "day": "Day 1",
+   "caption": {
+    "y": 360,
+    "size": 84,
+    "lines": [
+     [
+      [
+       "నాతో ",
+       "#FFFFFF"
+      ],
+      [
+       "30 days",
+       "#CEA56D"
+      ]
+     ],
+     [
+      [
+       "challenge చేస్తావా? 👀",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "t0": 2.95,
+   "t1": 10.5,
+   "image": "assets/stills/S07_calendar_insert.png",
+   "focus": [
+    0.55,
+    0.42
+   ],
+   "zoom": 1.15,
+   "pan": [
+    0,
+    -0.006
+   ],
+   "fx": [],
+   "dim": 0.35,
+   "caption": {
+    "y": 330,
+    "size": 80,
+    "lines": [
+     [
+      [
+       "రోజూ ",
+       "#FFFFFF"
+      ],
+      [
+       "ఈ 4 మాత్రమే",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "line_at": [
+     3.23
+    ]
+   },
+   "list": {
+    "y": 560,
+    "in_s": 5.36,
+    "step_s": 0.75,
+    "check": true,
+    "items": [
+     "20 min walk 🚶‍♀️",
+     "3 L నీళ్లు 💧",
+     "ఇంటి భోజనం 🍛",
+     "Sugar కి bye 🍬"
+    ],
+    "times": [
+     5.36,
+     6.7,
+     8.16,
+     9.12
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 2.8
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "t0": 10.5,
+   "t1": 14.6,
+   "image": "assets/stills/S03_alarm_insert.png",
+   "focus": [
+    0.5,
+    0.5
+   ],
+   "zoom": 1.1,
+   "pan": [
+    0.006,
+    0
+   ],
+   "fx": [],
+   "day": "Day 3",
+   "caption": {
+    "y": 1480,
+    "size": 96,
+    "lines": [
+     [
+      [
+       "5:30 AM ",
+       "#CEA56D"
+      ],
+      [
+       "⏰",
+       "#FFFFFF"
+      ]
+     ]
+    ],
+    "line_at": [
+     11.88
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 10.35
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 12.8
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "t0": 14.6,
+   "t1": 17.45,
+   "image": "assets/stills/S04_terrace_walk_lowangle.png",
+   "focus": [
+    0.5,
+    0.4
+   ],
+   "zoom": 1.05,
+   "pan": [
+    0,
+    -0.008
+   ],
+   "fx": [
+    "sun_glow"
+   ],
+   "day": "Day 7",
+   "caption": {
+    "y": 1480,
+    "size": 92,
+    "lines": [
+     [
+      [
+       "20 min ",
+       "#CEA56D"
+      ],
+      [
+       "walk",
+       "#FFFFFF"
+      ]
+     ]
+    ],
+    "line_at": [
+     16.15
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 14.45
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "t0": 17.45,
+   "t1": 21.85,
+   "image": "assets/stills/S05_night_turning_point.png",
+   "focus": [
+    0.55,
+    0.32
+   ],
+   "zoom": 1.05,
+   "pan": [
+    0.006,
+    0
+   ],
+   "fx": [
+    "phone_glow"
+   ],
+   "mood": "low",
+   "day": "Day 12",
+   "caption": {
+    "y": 1480,
+    "size": 76,
+    "lines": [
+     [
+      [
+       "Skip చేయాలనిపించింది 😮‍💨",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "కానీ చేశా",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "line_at": [
+     18.92,
+     20.87
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 17.3
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "t0": 21.85,
+   "t1": 24.7,
+   "image": "assets/stills/S08_measuring_tape.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.1,
+   "pan": [
+    0,
+    0.006
+   ],
+   "fx": [],
+   "day": "Day 21",
+   "caption": {
+    "y": 330,
+    "size": 88,
+    "lines": [
+     [
+      [
+       "Body ",
+       "#FFFFFF"
+      ],
+      [
+       "మారుతోంది 😳",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "line_at": [
+     23.43
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 21.7
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "t0": 24.7,
+   "t1": 26.75,
+   "image": "assets/stills/S09_mirror_side_check.png",
+   "focus": [
+    0.66,
+    0.4
+   ],
+   "zoom": 1.15,
+   "pan": [
+    -0.006,
+    0
+   ],
+   "fx": [],
+   "day": "Day 30",
+   "caption": {
+    "y": 330,
+    "size": 80,
+    "lines": [
+     [
+      [
+       "30 days లో ",
+       "#FFFFFF"
+      ],
+      [
+       "weight కాదు,",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "habit మారింది 💜",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "line_at": [
+     26.0,
+     26.98
+    ]
+   },
+   "hold_caption": true,
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 24.75
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "t0": 26.75,
+   "t1": 28.0,
+   "image": "assets/stills/S10_cheer_sparkles.png",
+   "focus": [
+    0.7,
+    0.4
+   ],
+   "zoom": 1.05,
+   "pan": [
+    0,
+    -0.006
+   ],
+   "fx": [
+    "sparkles"
+   ],
+   "day": "Day 30",
+   "cont": true,
+   "caption": {
+    "y": 330,
+    "size": 80,
+    "lines": [
+     [
+      [
+       "30 days లో ",
+       "#FFFFFF"
+      ],
+      [
+       "weight కాదు,",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "habit మారింది 💜",
+       "#CEA56D"
+      ]
+     ]
+    ],
+    "line_at": [
+     26.0,
+     26.98
+    ]
+   },
+   "sfx": []
+  },
+  {
+   "id": "END",
+   "t0": 28.0,
+   "t1": 35.3,
+   "image": "assets/stills/S10_cheer_sparkles.png",
+   "focus": [
+    0.7,
+    0.4
+   ],
+   "zoom": 1.08,
+   "pan": [
+    0,
+    0
+   ],
+   "fx": [
+    "sparkles"
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.1,
+      "y": 820,
+      "size": 72,
+      "pop": true,
+      "parts": [
+       [
+        "Join అవుతావా? ",
+        "#FFFFFF"
+       ],
+       [
+        "🙋‍♀️",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.1,
+      "y": 960,
+      "size": 92,
+      "pop": true,
+      "parts": [
+       [
+        "Comment ",
+        "#FFFFFF"
+       ],
+       [
+        "\"30\"",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 3.08,
+      "y": 1070,
+      "size": 50,
+      "parts": [
+       [
+        "Checklist DM లో పంపిస్తా 📩",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 4.86,
+      "y": 1220,
+      "size": 84,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యి",
+        "#CEA56D"
+       ],
+       [
+        " 💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 5.5,
+      "y": 1320,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 32.86
+    }
+   ]
+  }
  ]
 }

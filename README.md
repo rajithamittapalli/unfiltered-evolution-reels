@@ -7,7 +7,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 | **01: Day 1 vs Day 365** (23 s, music only) | Shots 1–10 animated. The saree reveal (S11, S12) still needs AI images. | `script/day1_vs_365.*`, `config/reel01_motion.json`, `scenes/reel01/`, `renders/reel01_S01-S10_preview.mp4` |
 | **02: Dance + Tech = My Fitness** (46.5 s, Telugu + English voiceover) | Script, voice, music, SFX, word timings, shot list and 3D scene done. Hero images pending. | `script/script.txt`, `audio/`, `config/SHOTS.md`, `config/reel02_*.json`, `scenes/reel02/` |
 | **03: 82 → 50 kg, my real routine** (28 s, ElevenLabs voiceover) | Done: `final/reel03_with_voice.mp4`. | `script/reel03_real_routine.md`, `config/reel03_shots.json`, `scenes/reel03/` |
-| **04: 30 days challenge** (21 s, music only) | Done: `final/reel04_30day_challenge.mp4`. | `script/reel04_30day_challenge.md`, `config/reel04_shots.json`, `scenes/reel04/` |
+| **04: 30 days challenge** (35 s, ElevenLabs voiceover) | Done: `final/reel04_30day_challenge.mp4`. | `script/reel04_30day_challenge.md`, `config/reel04_shots.json`, `scenes/reel04/` |
 
 ## Rules
 - `config/STYLE.md`: camera, light, palette, caption and audio rules measured from two reference reels.
