@@ -1,15 +1,17 @@
 {
- "_about": "Reel 03 (17.5 s): the user's real routine, built from the existing stills (same girl). image/focus/zoom/pan as in reel02_motion.json. caption = top text; vo = the voiceover line, shown as a subtitle; list = the meal panel.",
+ "_about": "Reel 03 (28 s), timed to the creator's ElevenLabs voiceover (audio/reel03_voice.mp3, starts at 0.2 s; line starts found from its pauses). Stills of the same girl, one expression per line. caption = on-screen text; list = meal panel; end = end-card cue times (s after the END cut).",
  "meta": {
   "fps": 30,
-  "total_s": 17.5,
-  "end_card_from_s": 14.5
+  "total_s": 28.0,
+  "end_card_from_s": 22.04,
+  "voice": "audio/reel03_voice.mp3",
+  "voice_offset_s": 0.2
  },
  "shots": [
   {
    "id": "S1",
    "t0": 0.0,
-   "t1": 2.0,
+   "t1": 3.1,
    "image": "assets/stills/S01_hook_mirror.png",
    "focus": [
     0.62,
@@ -48,7 +50,6 @@
      ]
     ]
    },
-   "vo": "ఒక్క సంవత్సరంలో 32 కిలోలు తగ్గాను",
    "sfx": [
     {
      "file": "chime_smartwatch.mp3",
@@ -58,8 +59,8 @@
   },
   {
    "id": "S2",
-   "t0": 2.0,
-   "t1": 4.5,
+   "t0": 3.1,
+   "t1": 5.2,
    "image": "assets/stills/S02_tears_closeup.png",
    "focus": [
     0.5,
@@ -88,18 +89,64 @@
      ]
     ]
    },
-   "vo": "mirror చూడాలంటేనే భయం వేసేది",
    "sfx": [
     {
      "file": "whoosh.mp3",
-     "at": 1.85
+     "at": 2.95
     }
    ]
   },
   {
    "id": "S3",
-   "t0": 4.5,
-   "t1": 8.5,
+   "t0": 5.2,
+   "t1": 7.43,
+   "image": "assets/stills/S05_night_turning_point.png",
+   "focus": [
+    0.55,
+    0.32
+   ],
+   "zoom": 1.05,
+   "pan": [
+    0.006,
+    0
+   ],
+   "fx": [
+    "phone_glow"
+   ],
+   "mood": "low",
+   "caption": {
+    "y": 1500,
+    "size": 80,
+    "lines": [
+     [
+      [
+       "Mirror ",
+       "#FFFFFF"
+      ],
+      [
+       "చూడాలంటే",
+       "#CEA56D"
+      ]
+     ],
+     [
+      [
+       "భయం 😔",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 5.05
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "t0": 7.43,
+   "t1": 13.8,
    "image": "assets/stills/S07_calendar_insert.png",
    "focus": [
     0.55,
@@ -130,8 +177,8 @@
    },
    "list": {
     "y": 560,
-    "in_s": 4.9,
-    "step_s": 0.55,
+    "in_s": 9.15,
+    "step_s": 0.85,
     "items": [
      "🍗 Protein 100 g",
      "🍚 Rice / chapati 100 g",
@@ -140,18 +187,17 @@
      "💧 చాలా నీళ్లు"
     ]
    },
-   "vo": "protein, rice, పెరుగు, salad, నీళ్లు",
    "sfx": [
     {
      "file": "whoosh.mp3",
-     "at": 4.35
+     "at": 7.28
     }
    ]
   },
   {
-   "id": "S4",
-   "t0": 8.5,
-   "t1": 10.5,
+   "id": "S5",
+   "t0": 13.8,
+   "t1": 16.49,
    "image": "assets/stills/S04_terrace_walk_lowangle.png",
    "focus": [
     0.5,
@@ -187,31 +233,30 @@
      ]
     ]
    },
-   "vo": "Treadmill, dumbbells, strength training",
    "sfx": [
     {
      "file": "whoosh.mp3",
-     "at": 8.35
+     "at": 13.65
     }
    ]
   },
   {
-   "id": "S5",
-   "t0": 10.5,
-   "t1": 12.0,
-   "image": "assets/stills/S08_measuring_tape.png",
+   "id": "S6",
+   "t0": 16.49,
+   "t1": 17.66,
+   "image": "assets/stills/S03_alarm_insert.png",
    "focus": [
     0.5,
-    0.45
+    0.5
    ],
    "zoom": 1.1,
    "pan": [
-    0,
-    0.006
+    0.006,
+    0
    ],
    "fx": [],
    "caption": {
-    "y": 330,
+    "y": 1480,
     "size": 92,
     "lines": [
      [
@@ -226,18 +271,55 @@
      ]
     ]
    },
-   "vo": "Shortcuts లేవు, consistency ఒక్కటే",
    "sfx": [
     {
      "file": "whoosh.mp3",
-     "at": 10.35
+     "at": 16.34
     }
    ]
   },
   {
-   "id": "S6",
-   "t0": 12.0,
-   "t1": 13.2,
+   "id": "S7",
+   "t0": 17.66,
+   "t1": 19.27,
+   "image": "assets/stills/S08_measuring_tape.png",
+   "focus": [
+    0.5,
+    0.45
+   ],
+   "zoom": 1.1,
+   "pan": [
+    0,
+    0.006
+   ],
+   "fx": [],
+   "caption": {
+    "y": 330,
+    "size": 88,
+    "lines": [
+     [
+      [
+       "Consistency ",
+       "#CEA56D"
+      ],
+      [
+       "ఒక్కటే",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 17.51
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "t0": 19.27,
+   "t1": 20.9,
    "image": "assets/stills/S09_mirror_side_check.png",
    "focus": [
     0.66,
@@ -267,19 +349,18 @@
      ]
     ]
    },
-   "vo": "ఇప్పుడు 50 కిలోలు, size medium",
    "sfx": [
     {
      "file": "sparkle_reveal.mp3",
-     "at": 12.0
+     "at": 19.4
     }
    ],
    "hold_caption": true
   },
   {
-   "id": "S7",
-   "t0": 13.2,
-   "t1": 14.5,
+   "id": "S9",
+   "t0": 20.9,
+   "t1": 22.04,
    "image": "assets/stills/S10_cheer_sparkles.png",
    "focus": [
     0.7,
@@ -309,14 +390,13 @@
      ]
     ]
    },
-   "vo": "ఇప్పుడు 50 కిలోలు, size medium",
    "cont": true,
    "sfx": []
   },
   {
    "id": "END",
-   "t0": 14.5,
-   "t1": 17.5,
+   "t0": 22.04,
+   "t1": 28.0,
    "image": "assets/stills/S10_cheer_sparkles.png",
    "focus": [
     0.7,
@@ -330,13 +410,19 @@
    "fx": [
     "sparkles"
    ],
-   "vo": "",
    "sfx": [
     {
      "file": "sparkle_reveal.mp3",
-     "at": 14.6
+     "at": 25.2
     }
-   ]
+   ],
+   "end": {
+    "handle_at": 0.0,
+    "plan_at": 0.25,
+    "dm_at": 1.4,
+    "follow_at": 3.2,
+    "row_at": 4.0
+   }
   }
  ]
 }

@@ -6,7 +6,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 |---|---|---|
 | **01: Day 1 vs Day 365** (23 s, music only) | Shots 1–10 animated. The saree reveal (S11, S12) still needs AI images. | `script/day1_vs_365.*`, `config/reel01_motion.json`, `scenes/reel01/`, `renders/reel01_S01-S10_preview.mp4` |
 | **02: Dance + Tech = My Fitness** (46.5 s, Telugu + English voiceover) | Script, voice, music, SFX, word timings, shot list and 3D scene done. Hero images pending. | `script/script.txt`, `audio/`, `config/SHOTS.md`, `config/reel02_*.json`, `scenes/reel02/` |
-| **03: 82 → 50 kg, my real routine** (17.5 s, music bed for the creator's own voiceover) | Rendered from the existing stills: `final/reel03_music_bed.mp4`. | `script/reel03_real_routine.md`, `config/reel03_shots.json`, `scenes/reel03/` |
+| **03: 82 → 50 kg, my real routine** (28 s, ElevenLabs voiceover) | Done: `final/reel03_with_voice.mp4`. | `script/reel03_real_routine.md`, `config/reel03_shots.json`, `scenes/reel03/` |
 
 ## Rules
 - `config/STYLE.md`: camera, light, palette, caption and audio rules measured from two reference reels.
@@ -15,7 +15,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 ## Run it
 Needs Node 18+, Python 3, FFmpeg and Playwright Chromium.
 
-Reel 03: `node scenes/reel03/render.js renders/reel03_silent.mp4`, then `python3 scenes/reel03/mix_audio.py renders/reel03_silent.mp4 final/reel03_music_bed.mp4 [voice.m4a] [offset_s]`.
+Reel 03: `node scenes/reel03/render.js renders/reel03_silent.mp4`, then `python3 scenes/reel03/mix_audio.py renders/reel03_silent.mp4 final/reel03_with_voice.mp4 audio/reel03_voice.mp3 0.2`.
 ```bash
 npm install
 scripts/fetch_assets.sh                     # free 3D assets, not stored in the repo

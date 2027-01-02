@@ -1,5 +1,5 @@
 # Reel 03: "82 → 50 kg, my real routine" (approved 2 Jan 2027)
-**Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** about 17 s (14.5 s story + 3 s end card)
+**Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** 28 s (22 s story + 6 s end card), timed to the voiceover
 **Built like:** Reel 02's 15 s cut (the best performer: 1,172 views in its first day). Short, one hook in the first second, a text panel, a follow end card.
 **Look:** the same girl, from the existing stills in `assets/stills/` (no credits).
 **Voice:** the user records the voiceover. **Facts:** only the user's real routine, as stated in the 30 Dec resolution reel.
@@ -48,6 +48,7 @@ Workout: treadmill + dumbbells + strength training
 The hook frame at 0.5 s: "82 kg → 50 kg 😳".
 
 ## As built
-- `final/reel03_music_bed.mp4`: 17.5 s, music and SFX at -18 LUFS so a voice recorded on top stays clear. Rebuild with a voice file: `python3 scenes/reel03/mix_audio.py renders/reel03_silent.mp4 final/reel03_with_voice.mp4 voice.m4a`.
-- No spoken-word subtitles, because the voice timing is the creator's. The top captions and the meal list carry the message for viewers with sound off.
-- Shot 4's caption sits low (y 1480) so it does not cover her face.
+- `final/reel03_with_voice.mp4`: 28 s, the creator's ElevenLabs voiceover (`audio/reel03_voice.mp3`, starting at 0.2 s) with ducked music and SFX, -14 LUFS.
+- The voice runs 26.6 s, so the reel was retimed to it. Line starts come from the pauses in the voice file. Each line has a still whose expression matches: sad mirror (hook), tears (2XL), night phone (mirror fear), calendar + meal list, terrace walk (workout), alarm (no shortcuts), measuring tape (consistency), mirror smile and cheer (50 kg), then the end card ("PLAN" first, then Follow, in the order she says them).
+- No spoken-word subtitles. The on-screen text and the meal list carry the message with the sound off.
+- Rebuild: `node scenes/reel03/render.js renders/reel03_silent.mp4`, then `python3 scenes/reel03/mix_audio.py renders/reel03_silent.mp4 final/reel03_with_voice.mp4 audio/reel03_voice.mp3 0.2`.

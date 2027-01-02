@@ -8,7 +8,7 @@ html,body{margin:0;background:#000}canvas{display:block}
 <canvas id="out" width="1080" height="1920"></canvas>
 <script>
 // Reel 03 compositor: the same girl's stills in motion, top captions, the meal list panel and the follow end card.
-// No spoken subtitles: the user records the voiceover, so its timing is theirs. window.init(); window.renderFrame(f).
+// Timed to the creator's voiceover (config/reel03_shots.json meta.voice). window.init(); window.renderFrame(f).
 const W = 1080, H = 1920, FPS = 30, GOLD = '#CEA56D', INK = '#150F10';
 const out = document.getElementById('out'), o2 = out.getContext('2d'); o2.imageSmoothingQuality = 'high';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = p => { p = clamp(p, 0, 1); return p * p * (3 - 2 * p); };
@@ -25,6 +25,7 @@ function drawStill(shot, lt) {
   const dw = im.width * scale, dh = im.height * scale; dx = clamp(dx, W - dw, 0); dy = clamp(dy, H - dh, 0);
   o2.drawImage(im, dx, dy, dw, dh);
   const t = shot.t0 + lt;
+  if (shot.fx.includes('phone_glow')) glow(W * 0.8, H * 0.45, 380, `rgba(201,182,255,${0.18 + 0.05 * Math.sin(t * 5)})`);
   if (shot.fx.includes('sun_glow')) glow(W * 0.55, H * 0.16, 560, `rgba(255,197,143,${0.22 + 0.06 * Math.sin(t * 3)})`);
   if (shot.fx.includes('sparkles')) sparkles(t);
 }
@@ -83,13 +84,13 @@ window.renderFrame = f => {
   if (shot.dim) { o2.fillStyle = `rgba(21,15,16,${shot.dim})`; o2.fillRect(0, 0, W, H); }
   vignette(0.26); topShade();
   if (shot.id === 'END') {
-    const a = clamp(lt / 0.4, 0, 1), pop = k => 0.85 + 0.15 * backOut(k);
+    const e = shot.end, a = clamp(lt / 0.4, 0, 1), pop = k => 0.85 + 0.15 * backOut(k), inn = (at, d = 0.13) => clamp((lt - at) / d, 0, 1);
     o2.fillStyle = `rgba(21,15,16,${0.72 * a})`; o2.fillRect(0, 0, W, H);
-    textLine([['@the.unfiltered.evolution', '#FFFFFF']], 50, 820, 1, a);
-    textLine([['Follow ', '#FFFFFF'], ['చెయ్యి', GOLD], [' 💜', '#FFFFFF']], 96, 950, pop((lt - 0.2) / 0.27), clamp((lt - 0.2) / 0.13, 0, 1));
-    textLine([['"PLAN"', GOLD], [' అని comment చెయ్యి', '#FFFFFF']], 60, 1090, pop((lt - 0.6) / 0.27), clamp((lt - 0.6) / 0.13, 0, 1));
-    textLine([['Full plan DM లో 📩', GOLD]], 50, 1190, 1, clamp((lt - 0.9) / 0.2, 0, 1));
-    textLine([['❤️ Like   🔁 Share   💬 Comment', '#FFFFFF']], 50, 1330, 1, clamp((lt - 1.2) / 0.2, 0, 1));
+    textLine([['@the.unfiltered.evolution', '#FFFFFF']], 50, 820, 1, inn(e.handle_at, 0.4));
+    textLine([['"PLAN"', GOLD], [' అని comment చెయ్యి', '#FFFFFF']], 64, 950, pop((lt - e.plan_at) / 0.27), inn(e.plan_at));
+    textLine([['Full plan DM లో 📩', GOLD]], 50, 1050, 1, inn(e.dm_at, 0.2));
+    textLine([['Follow ', '#FFFFFF'], ['చెయ్యి', GOLD], [' 💜', '#FFFFFF']], 104, 1200, pop((lt - e.follow_at) / 0.27), inn(e.follow_at));
+    textLine([['❤️ Like   🔁 Share   💬 Comment', '#FFFFFF']], 50, 1350, 1, inn(e.row_at, 0.2));
   } else { mealList(shot, t); captions(shot, t); }
   return shot.id;
 };
