@@ -187,6 +187,8 @@ window.drawLady = (g, o) => {
     arm(g, o, 'L', [-262, 330], [-250, 520], [-150, 470]); }
   if (hand && o.item === 'leg') { g.font = '130px "Noto Color Emoji"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(hand[0] + 20, hand[1] - 40); g.rotate(-0.3); g.font = '100px "Noto Color Emoji"'; g.fillText('🍗', 0, 0); g.restore(); }
   if (hand && o.item === 'samosa') { g.save(); g.translate(hand[0] + 30, hand[1] - 10); g.rotate(0.5); g.scale(0.62, 0.62); path(g, [[0, -80], [75, 55], [-75, 55]]); fillStroke(g, '#E0A448', 6); g.strokeStyle = '#B87A2A'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -60); g.lineTo(-20, 40); g.stroke(); g.restore(); }
+  if (hand && o.item === 'ariselu') { g.save(); g.translate(hand[0] + 10, hand[1] - 30); g.beginPath(); g.arc(0, 0, 52, 0, 7); fillStroke(g, '#7A3E1C', 5); g.fillStyle = '#F4E6C8'; for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse(Math.cos(i * 2.4) * 34 * ((i % 3) / 3 + 0.3), Math.sin(i * 2.4) * 34 * ((i % 3) / 3 + 0.3), 4, 2.5, i, 0, 7); g.fill(); } g.restore(); }
+  if (hand && o.item === 'sakinalu') { g.save(); g.translate(hand[0] + 10, hand[1] - 30); g.lineWidth = 16; g.strokeStyle = '#E9C77E'; g.lineCap = 'round'; g.beginPath(); for (let a = 0; a < 14; a += 0.2) g.lineTo(Math.cos(a) * (8 + a * 3.4), Math.sin(a) * (8 + a * 3.4)); g.stroke(); g.lineWidth = 3; g.strokeStyle = '#B8893A'; g.stroke(); g.restore(); }
   if (hand) { g.beginPath(); g.ellipse(hand[0], hand[1] + 20, 40, 34, -0.4, 0, 7); fillStroke(g, SKIN, 5); }
   if (o.pose === 'phone') { const hy = 470 + Math.sin(o.t * 2) * 6;
     arm(g, o, 'R', [262, 330], [300, 660], [170, hy + 40], false);

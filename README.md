@@ -10,6 +10,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 | **04: 30 days challenge** (35 s, ElevenLabs voiceover) | Done: `final/reel04_30day_challenge.mp4`. | `script/reel04_30day_challenge.md`, `config/reel04_shots.json`, `scenes/reel04/` |
 | **05: Monday నుంచి diet** (20.5 s, music only) | Done: `final/reel05_monday_diet_funny.mp4` (48 s, voiceover, code-drawn anime lady), plus a 20 s music-only lady cut and a stills cut. | `script/reel05_monday_diet.md`, `config/reel05_*.json`, `scenes/reel05/`, `scenes/lady/` |
 | **06: Diet లో పెళ్లి** (40 s, voiceover, anime lady) | Done: `final/reel06_diet_lo_pelli.mp4`. | `script/reel06_diet_lo_pelli.md`, `config/reel06_*.json`, `scenes/reel06/`, `scenes/lady/` |
+| **07: Sankranti కి diet** (40 s, voiceover, anime lady) | Done: `final/reel07_sankranti_diet.mp4`. Post 11–12 Jan. | `script/reel07_sankranti_diet.md`, `config/reel07_*.json`, `scenes/reel07/`, `scenes/lady/` |
 
 ## Rules
 - `config/STYLE.md`: camera, light, palette, caption and audio rules measured from two reference reels.

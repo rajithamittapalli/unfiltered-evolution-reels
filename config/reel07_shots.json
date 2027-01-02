@@ -1,0 +1,785 @@
+{
+ "_about": "Reel 07 'Sankranti ki diet lo unte': the code-drawn anime lady acting out the creator's voiceover. Voice: audio/reel07_voice_tight.wav from 0.2 s (scenes/reel07/tighten_voice.py). Cue times were read from the original file's pauses and mapped to the tight file (scenes/reel07/build_config.py).",
+ "meta": {
+  "fps": 30,
+  "total_s": 40.17,
+  "end_card_from_s": 33.84,
+  "voice": "audio/reel07_voice_tight.wav",
+  "voice_offset_s": 0.2
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t0": 0.0,
+   "t1": 1.76,
+   "scene": "room_day",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.24
+    }
+   ],
+   "day": "Sankranti 🪁",
+   "caption": {
+    "y": 350,
+    "size": 72,
+    "line_at": [
+     0.24
+    ],
+    "lines": [
+     [
+      [
+       "Sankranti కి ",
+       "#FFFFFF"
+      ],
+      [
+       "village",
+       "#CEA56D"
+      ],
+      [
+       " కి వెళ్తున్నా 🚌",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S1b",
+   "t0": 1.76,
+   "t1": 3.27,
+   "scene": "room_day",
+   "expr": "smile",
+   "pose": "fists",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [],
+   "day": "Sankranti 🪁",
+   "caption": {
+    "y": 350,
+    "size": 76,
+    "line_at": [
+     1.85
+    ],
+    "lines": [
+     [
+      [
+       "Diet box",
+       "#CEA56D"
+      ],
+      [
+       " కూడా pack చేశా! 🥗",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "cont": true,
+   "props": [
+    {
+     "emoji": "🥗",
+     "at": 1.85,
+     "x": 800,
+     "y": 1420,
+     "size": 240
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "t0": 3.27,
+   "t1": 8.16,
+   "scene": "village",
+   "expr": "suspicious",
+   "pose": "down",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 3.25
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 4.33
+    },
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 5.74
+    }
+   ],
+   "day": "ఊరిలో 🏡",
+   "caption": {
+    "y": 350,
+    "size": 78,
+    "line_at": [
+     3.35,
+     4.82
+    ],
+    "lines": [
+     [
+      [
+       "ఊరికి వెళ్లగానే… ",
+       "#FFFFFF"
+      ],
+      [
+       "😳",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "అమ్మమ్మ ",
+       "#FFFFFF"
+      ],
+      [
+       "kitchen",
+       "#CEA56D"
+      ],
+      [
+       " లో…",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 4.33,
+     "expr": "shock",
+     "pose": "down"
+    },
+    {
+     "at": 6.0,
+     "expr": "happy",
+     "pose": "down"
+    }
+   ],
+   "shake_at": 4.33,
+   "dishes": [
+    {
+     "kind": "ariselu",
+     "name": "అరిసెలు",
+     "at": 5.74
+    },
+    {
+     "kind": "sakinalu",
+     "name": "సకినాలు",
+     "at": 6.3
+    },
+    {
+     "kind": "bobbatlu",
+     "name": "బొబ్బట్లు",
+     "at": 6.87
+    },
+    {
+     "kind": "pootharekulu",
+     "name": "పూతరేకులు",
+     "at": 7.39
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "t0": 8.16,
+   "t1": 10.72,
+   "scene": "village",
+   "expr": "sad",
+   "pose": "down",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 8.13
+    }
+   ],
+   "day": "అమ్మమ్మ 👵🏽",
+   "caption": {
+    "y": 350,
+    "size": 72,
+    "line_at": [
+     8.24,
+     10.04
+    ],
+    "lines": [
+     [
+      [
+       "‘ఏంటి అమ్మా, ఇంత ",
+       "#FFFFFF"
+      ],
+      [
+       "చిక్కిపోయావ్?",
+       "#CEA56D"
+      ],
+      [
+       "’",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "‘ఈ ",
+       "#FFFFFF"
+      ],
+      [
+       "అరిసెలు",
+       "#CEA56D"
+      ],
+      [
+       " తిను!’ 🍪",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "aunty": {
+    "side": "R",
+    "emoji": "👵🏽",
+    "item": "🍪",
+    "say": "!!"
+   }
+  },
+  {
+   "id": "S4",
+   "t0": 10.72,
+   "t1": 14.71,
+   "scene": "village",
+   "expr": "sad",
+   "pose": "shy",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 10.71
+    },
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 13.5
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 68,
+    "line_at": [
+     10.81,
+     13.5
+    ],
+    "lines": [
+     [
+      [
+       "‘వద్దు అమ్మమ్మ, నేను ",
+       "#FFFFFF"
+      ],
+      [
+       "diet",
+       "#CEA56D"
+      ],
+      [
+       " లో ఉన్నా…’",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "అమ్మమ్మ ",
+       "#FFFFFF"
+      ],
+      [
+       "వినలేదు",
+       "#CEA56D"
+      ],
+      [
+       " 😂",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 13.5,
+     "expr": "shock",
+     "pose": "plate"
+    }
+   ],
+   "heap": {
+    "from": 1.0,
+    "to": 3.4,
+    "t0": 13.59,
+    "t1": 14.63
+   },
+   "aunty": {
+    "side": "R",
+    "emoji": "👵🏽",
+    "item": "🍪",
+    "say": "😤"
+   }
+  },
+  {
+   "id": "S5",
+   "t0": 14.71,
+   "t1": 17.84,
+   "scene": "village",
+   "expr": "eat",
+   "pose": "snack",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 14.68
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 74,
+    "line_at": [
+     14.79,
+     16.37
+    ],
+    "lines": [
+     [
+      [
+       "‘ఒక్క ",
+       "#FFFFFF"
+      ],
+      [
+       "అరిసె",
+       "#CEA56D"
+      ],
+      [
+       " మాత్రమే…’ 😋",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఒక్కటి… రెండు… ",
+       "#FFFFFF"
+      ],
+      [
+       "మూడు…",
+       "#CEA56D"
+      ],
+      [
+       " 🙈",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "item": "ariselu",
+   "counter": {
+    "times": [
+     16.37,
+     16.89,
+     17.24
+    ]
+   },
+   "dishes": [
+    {
+     "kind": "ariselu",
+     "name": "అరిసెలు",
+     "at": 0.2
+    },
+    {
+     "kind": "sakinalu",
+     "name": "సకినాలు",
+     "at": 0.2
+    },
+    {
+     "kind": "bobbatlu",
+     "name": "బొబ్బట్లు",
+     "at": 0.2
+    },
+    {
+     "kind": "pootharekulu",
+     "name": "పూతరేకులు",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "t0": 17.84,
+   "t1": 22.81,
+   "scene": "kites",
+   "expr": "happy",
+   "pose": "snack",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 17.74
+    }
+   ],
+   "day": "సాయంత్రం 🪁",
+   "caption": {
+    "y": 350,
+    "size": 74,
+    "line_at": [
+     19.01,
+     21.12
+    ],
+    "lines": [
+     [
+      [
+       "Terrace పైన ",
+       "#FFFFFF"
+      ],
+      [
+       "గాలిపటాలు",
+       "#CEA56D"
+      ],
+      [
+       " 🪁",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "కానీ నా చేతిలో ",
+       "#FFFFFF"
+      ],
+      [
+       "సకినాలు!",
+       "#CEA56D"
+      ],
+      [
+       " 😂",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "item": "sakinalu",
+   "keys": [
+    {
+     "at": 21.12,
+     "expr": "eat",
+     "pose": "snack"
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "t0": 22.81,
+   "t1": 25.49,
+   "scene": "scale",
+   "expr": "suspicious",
+   "pose": "down",
+   "full": 0.55,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 22.78
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 24.47
+    }
+   ],
+   "day": "Sankranti తర్వాత",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     22.9,
+     24.47
+    ],
+    "lines": [
+     [
+      [
+       "తెలియకుండా ",
+       "#FFFFFF"
+      ],
+      [
+       "3 రోజులు",
+       "#CEA56D"
+      ],
+      [
+       "… 📅",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "3 కిలోలు!",
+       "#CEA56D"
+      ],
+      [
+       " 😱",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 24.47,
+     "expr": "shock",
+     "pose": "down"
+    }
+   ],
+   "shake_at": 24.47,
+   "dial_at": 23.24,
+   "dial": [
+    50,
+    53
+   ]
+  },
+  {
+   "id": "S8",
+   "t0": 25.49,
+   "t1": 27.83,
+   "scene": "room_day",
+   "expr": "shy",
+   "pose": "shy",
+   "full": 0.3,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 25.49
+    }
+   ],
+   "caption": {
+    "y": 340,
+    "size": 76,
+    "line_at": [
+     25.58,
+     26.7
+    ],
+    "lines": [
+     [
+      [
+       "కానీ ఈ సారి… 🙈",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఒక ",
+       "#FFFFFF"
+      ],
+      [
+       "trick",
+       "#CEA56D"
+      ],
+      [
+       " నేర్చుకున్నా 💡",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 26.7,
+     "expr": "smile",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "t0": 27.83,
+   "t1": 31.32,
+   "scene": "village",
+   "expr": "smile",
+   "pose": "plate",
+   "full": 0.2,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 27.83
+    }
+   ],
+   "day": "Festival trick 💡",
+   "heap": 0.6,
+   "plate_s": 0.72,
+   "list": {
+    "y": 1180,
+    "check": true,
+    "items": [
+     "ఒక్క sweet మాత్రమే 🍬",
+     "తిన్నాక walk 🚶‍♀️",
+     "చాలా నీళ్లు 💧"
+    ],
+    "times": [
+     27.92,
+     29.12,
+     30.27
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "t0": 31.32,
+   "t1": 33.84,
+   "scene": "kites",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 31.41
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 78,
+    "line_at": [
+     31.41,
+     32.61
+    ],
+    "lines": [
+     [
+      [
+       "Festival కూడా ",
+       "#FFFFFF"
+      ],
+      [
+       "enjoy",
+       "#CEA56D"
+      ],
+      [
+       " చేశా 🪁",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Diet కూడా ",
+       "#FFFFFF"
+      ],
+      [
+       "save",
+       "#CEA56D"
+      ],
+      [
+       " చేశా! 💜",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "END",
+   "t0": 33.84,
+   "t1": 40.17,
+   "scene": "kites",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 37.02
+    }
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.09,
+      "y": 760,
+      "size": 62,
+      "parts": [
+       [
+        "Sankranti కి diet break చేసే",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.02,
+      "y": 880,
+      "size": 86,
+      "pop": true,
+      "parts": [
+       [
+        "friend ని ",
+        "#FFFFFF"
+       ],
+       [
+        "TAG",
+        "#CEA56D"
+       ],
+       [
+        " చెయ్యి 😂",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 2.15,
+      "y": 1000,
+      "size": 54,
+      "parts": [
+       [
+        "🔁 Share చెయ్యి",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 3.18,
+      "y": 1150,
+      "size": 72,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యటం మర్చిపోకు",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 4.16,
+      "y": 1265,
+      "size": 96,
+      "pop": true,
+      "parts": [
+       [
+        "బిగిలు! 😎💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 4.38,
+      "y": 1390,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
