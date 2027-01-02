@@ -1,0 +1,820 @@
+{
+ "_about": "Reel 12 'Day 5': the creator's anime mirror-selfie image (assets/characters/day2_mirror_selfie.jpg, kept out of the repo) in the photo shots, and the code-drawn 'stripes' girl in the acting shots. Voice: audio/reel12_voice_tight.wav from 0.2 s. Cue times read from the original file's pauses and mapped to the tight file.",
+ "meta": {
+  "fps": 30,
+  "total_s": 48.9,
+  "end_card_from_s": 42.18,
+  "voice": "audio/reel12_voice_tight.wav",
+  "voice_offset_s": 0.2,
+  "char": "stripes"
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "t0": 0.0,
+   "t1": 2.3,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.24
+    }
+   ],
+   "day": "Day 5 🎉",
+   "caption": {
+    "y": 1500,
+    "size": 84,
+    "line_at": [
+     0.24,
+     1.13
+    ],
+    "lines": [
+     [
+      [
+       "DAY 5! ",
+       "#CEA56D"
+      ],
+      [
+       "🎉",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Weekend",
+       "#CEA56D"
+      ],
+      [
+       " వచ్చేసింది!",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "t0": 2.3,
+   "t1": 5.96,
+   "scene": "room_day",
+   "expr": "happy",
+   "pose": "phone",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 2.3
+    },
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 2.38
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 64,
+    "line_at": [
+     2.38,
+     4.41
+    ],
+    "lines": [
+     [
+      [
+       "Friends call చేశారు: ‘ఈ రోజు ",
+       "#FFFFFF"
+      ],
+      [
+       "outing!",
+       "#CEA56D"
+      ],
+      [
+       "’ 🎉",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Pizza 🍕 burger 🍔 ice cream 🍦!",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "phone": {
+    "emoji": "🎉",
+    "text": "FRIENDS",
+    "c0": "#C77DFF",
+    "c1": "#7B2CBF"
+   },
+   "props": [
+    {
+     "emoji": "🍕",
+     "at": 4.41,
+     "x": 190,
+     "y": 1350,
+     "size": 150
+    },
+    {
+     "emoji": "🍔",
+     "at": 4.82,
+     "x": 190,
+     "y": 1560,
+     "size": 150
+    },
+    {
+     "emoji": "🍦",
+     "at": 5.24,
+     "x": 900,
+     "y": 1620,
+     "size": 150
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "t0": 5.96,
+   "t1": 8.13,
+   "scene": "room_day",
+   "expr": "shock",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 5.92
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 6.04
+    }
+   ],
+   "day": "Day 5 😰",
+   "caption": {
+    "y": 350,
+    "size": 82,
+    "line_at": [
+     6.31,
+     7.4
+    ],
+    "lines": [
+     [
+      [
+       "నా diet… నా walk…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "నా ",
+       "#FFFFFF"
+      ],
+      [
+       "Day 5!",
+       "#CEA56D"
+      ],
+      [
+       " 😰",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "shake_at": 6.04
+  },
+  {
+   "id": "S4",
+   "t0": 8.13,
+   "t1": 11.04,
+   "scene": "cafe",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 8.13
+    },
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 9.73
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 72,
+    "line_at": [
+     8.22,
+     9.73
+    ],
+    "lines": [
+     [
+      [
+       "Restaurant",
+       "#CEA56D"
+      ],
+      [
+       " లో కూర్చున్నా…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Pizza cheese ఇలా ",
+       "#FFFFFF"
+      ],
+      [
+       "సాగిపోతోంది…",
+       "#CEA56D"
+      ],
+      [
+       " 🧀😳",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "pizza_at": 9.73,
+   "keys": [
+    {
+     "at": 9.73,
+     "expr": "shock",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "t0": 11.04,
+   "t1": 17.68,
+   "scene": "cafe",
+   "expr": "eat",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 11.04
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 62,
+    "line_at": [
+     11.12,
+     12.75
+    ],
+    "lines": [
+     [
+      [
+       "Friend: ‘",
+       "#FFFFFF"
+      ],
+      [
+       "ఒక్క slice",
+       "#CEA56D"
+      ],
+      [
+       " ఏ గా…’",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "‘నువ్వు diet లో ఉన్నావ్ అని ",
+       "#FFFFFF"
+      ],
+      [
+       "ఎవరికీ తెలియదు!",
+       "#CEA56D"
+      ],
+      [
+       "’ 🤭",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "pizza_at": 8.13,
+   "aunty": {
+    "side": "L",
+    "emoji": "🙋🏽‍♀️",
+    "item": "🍕",
+    "say": "ఒక్కటే!"
+   },
+   "keys": [
+    {
+     "at": 15.14,
+     "expr": "suspicious",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "t0": 17.68,
+   "t1": 21.52,
+   "scene": "cafe",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 17.64
+    },
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 18.87
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 60,
+    "line_at": [
+     17.76,
+     18.87
+    ],
+    "lines": [
+     [
+      [
+       "Waiter",
+       "#CEA56D"
+      ],
+      [
+       " ని పిలిచి…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Grilled chicken 🍗 salad 🥗 lime soda 🍋!",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "props": [
+    {
+     "emoji": "🍗",
+     "at": 19.29,
+     "x": 260,
+     "y": 1690,
+     "size": 170
+    },
+    {
+     "emoji": "🥗",
+     "at": 19.97,
+     "x": 540,
+     "y": 1700,
+     "size": 170
+    },
+    {
+     "emoji": "🍋",
+     "at": 20.65,
+     "x": 820,
+     "y": 1690,
+     "size": 150
+    }
+   ]
+  },
+  {
+   "id": "S7",
+   "t0": 21.52,
+   "t1": 25.18,
+   "scene": "cafe",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 21.41
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 22.05
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 62,
+    "line_at": [
+     22.05,
+     23.96
+    ],
+    "lines": [
+     [
+      [
+       "Friends అందరూ నా వైపు ఇలా చూశారు! 😲",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "‘నువ్వు ",
+       "#FFFFFF"
+      ],
+      [
+       "మారిపోయావ్",
+       "#CEA56D"
+      ],
+      [
+       " రా!’ 😎",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "props": [
+    {
+     "emoji": "😲",
+     "at": 22.05,
+     "x": 130,
+     "y": 1250,
+     "size": 190
+    },
+    {
+     "emoji": "😲",
+     "at": 22.31,
+     "x": 950,
+     "y": 1250,
+     "size": 190
+    },
+    {
+     "emoji": "🍗",
+     "at": 21.52,
+     "x": 260,
+     "y": 1690,
+     "size": 170
+    },
+    {
+     "emoji": "🥗",
+     "at": 21.52,
+     "x": 540,
+     "y": 1700,
+     "size": 170
+    },
+    {
+     "emoji": "🍋",
+     "at": 21.52,
+     "x": 820,
+     "y": 1690,
+     "size": 150
+    }
+   ]
+  },
+  {
+   "id": "S8",
+   "t0": 25.18,
+   "t1": 29.87,
+   "scene": "cafe",
+   "expr": "suspicious",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 25.17
+    },
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 26.94
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 28.72
+    }
+   ],
+   "day": "Dessert time 🍦",
+   "caption": {
+    "y": 350,
+    "size": 64,
+    "line_at": [
+     25.27,
+     26.94
+    ],
+    "lines": [
+     [
+      [
+       "కానీ ",
+       "#FFFFFF"
+      ],
+      [
+       "dessert",
+       "#CEA56D"
+      ],
+      [
+       " time కి…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఒక్క spoon ice cream తీసుకున్నా! 🍦😂",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 26.94,
+     "expr": "joy",
+     "pose": "down"
+    }
+   ],
+   "stamp": {
+    "at": 28.72,
+    "text": "1 SPOON ONLY!",
+    "y": 1400
+   },
+   "props": [
+    {
+     "emoji": "🍦",
+     "at": 26.94,
+     "x": 540,
+     "y": 1660,
+     "size": 190
+    }
+   ]
+  },
+  {
+   "id": "S9",
+   "t0": 29.87,
+   "t1": 34.28,
+   "scene": "terrace",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 29.87
+    }
+   ],
+   "day": "నిజం 💡",
+   "caption": {
+    "y": 350,
+    "size": 66,
+    "line_at": [
+     30.74,
+     32.86
+    ],
+    "lines": [
+     [
+      [
+       "Diet అంటే ",
+       "#FFFFFF"
+      ],
+      [
+       "friends ని వదిలేయడం",
+       "#CEA56D"
+      ],
+      [
+       " కాదు 💜",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "బయటికి వెళ్లు, ",
+       "#FFFFFF"
+      ],
+      [
+       "enjoy",
+       "#CEA56D"
+      ],
+      [
+       " చెయ్యి! 🎉",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "keys": [
+    {
+     "at": 32.86,
+     "expr": "happy",
+     "pose": "down"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "t0": 34.28,
+   "t1": 38.53,
+   "scene": "terrace",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.5,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 34.22
+    }
+   ],
+   "day": "Weekend rules 🎉",
+   "list": {
+    "y": 1180,
+    "check": true,
+    "items": [
+     "Plate నువ్వే choose 🍽️",
+     "ఒక్క spoon తో ఏం కాదు 🥄",
+     "రేపు మళ్లీ walk 🚶‍♀️"
+    ],
+    "times": [
+     34.37,
+     35.75,
+     37.02
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "t0": 38.53,
+   "t1": 42.18,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 40.38
+    }
+   ],
+   "caption": {
+    "y": 1560,
+    "size": 70,
+    "line_at": [
+     38.61,
+     40.38
+    ],
+    "lines": [
+     [
+      [
+       "నేను కూడా ",
+       "#FFFFFF"
+      ],
+      [
+       "friends తో",
+       "#CEA56D"
+      ],
+      [
+       " బయటికి వెళ్తూనే…",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "82 → 50 kg",
+       "#CEA56D"
+      ],
+      [
+       " కి వచ్చా! 💜",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "props": [
+    {
+     "emoji": "🏆",
+     "at": 40.38,
+     "x": 540,
+     "y": 1300,
+     "size": 200
+    }
+   ]
+  },
+  {
+   "id": "END",
+   "t0": 42.18,
+   "t1": 48.9,
+   "scene": "photo",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.5,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 45.88
+    }
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.09,
+      "y": 740,
+      "size": 76,
+      "pop": true,
+      "parts": [
+       [
+        "నీ ",
+        "#FFFFFF"
+       ],
+       [
+        "weekend plan",
+        "#CEA56D"
+       ],
+       [
+        " ఏంటి? 🎉",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.25,
+      "y": 870,
+      "size": 62,
+      "parts": [
+       [
+        "Comment లో ",
+        "#FFFFFF"
+       ],
+       [
+        "\"DAY 5\"",
+        "#CEA56D"
+       ],
+       [
+        " type చెయ్యి 👇",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 2.45,
+      "y": 990,
+      "size": 54,
+      "parts": [
+       [
+        "🔁 Share చెయ్యి",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 3.7,
+      "y": 1150,
+      "size": 72,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యటం మర్చిపోకు",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 4.55,
+      "y": 1265,
+      "size": 96,
+      "pop": true,
+      "parts": [
+       [
+        "బిగిలు! 😎💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 4.72,
+      "y": 1390,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
