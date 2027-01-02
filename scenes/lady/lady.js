@@ -2,10 +2,15 @@
 // drawLady(g, {x, y, s, t, expr, pose, full, outfit, tears, blush})
 //   expr: 'determined' | 'sleepy' | 'happy' | 'cry' | 'shy' | 'smile' | 'joy' | 'sad'
 //   pose: 'down' | 'phone' | 'wipe' | 'shy' | 'cheer' | 'fists'
-//   full: 0 (slim) .. 1 (fuller face and body)   outfit: {main, dark, trim}
+//   full: 0 (slim) .. 1 (fuller face and body)   outfit: {main, dark, trim}   char: 'lady' (default) | 'meghu'
 (function () {
-const SKIN = '#E0A982', SKIN_SH = '#C98B66', LINE = '#3B2420', HAIR = '#22161B', HAIR_HI = '#4A3140', HAIR_SH = '#150D11';
-const IRIS_A = '#8A4B22', IRIS_B = '#3A1A0B', BLUSH = 'rgba(232,110,120,';
+let SKIN = '#E0A982', SKIN_SH = '#C98B66', LINE = '#3B2420', HAIR = '#22161B', HAIR_HI = '#4A3140', HAIR_SH = '#150D11';
+let IRIS_A = '#8A4B22', IRIS_B = '#3A1A0B', BLUSH = 'rgba(232,110,120,';
+// o.char picks the character: 'lady' (long braid, jasmine, bindi, mint kurti) or 'meghu' (high ponytail, round glasses, hoops, lavender tee)
+const CHARS = {
+  lady: { SKIN: '#E0A982', SKIN_SH: '#C98B66', HAIR: '#22161B', HAIR_HI: '#4A3140', HAIR_SH: '#150D11', IRIS_A: '#8A4B22', IRIS_B: '#3A1A0B', BLUSH: 'rgba(232,110,120,', outfit: { main: '#7CC8B0', dark: '#4E9C86', trim: '#D9A55B' } },
+  meghu: { SKIN: '#C68A63', SKIN_SH: '#A8704E', HAIR: '#3A2218', HAIR_HI: '#6E4432', HAIR_SH: '#24140E', IRIS_A: '#6B4A22', IRIS_B: '#2A1608', BLUSH: 'rgba(214,92,110,', outfit: { main: '#B9A3E3', dark: '#8E76C4', trim: '#FFFFFF' } },
+};
 const lerp = (a, b, k) => a + (b - a) * k;
 
 function path(g, pts, close = true) { g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
@@ -15,10 +20,16 @@ function fillStroke(g, fill, lw = 5, stroke = LINE) { g.fillStyle = fill; g.fill
 
 function hairBack(g, o) {                       // mass behind the head and the long braid over her left shoulder
   const sw = Math.sin(o.t * 1.3) * 6;
+  if (o.char === 'meghu') { const w = Math.sin(o.t * 2.4) * 18;   // high ponytail swinging behind her right side
+    path(g, [[40, -250], [170, -330, 300 + w * 0.5, -190, 280 + w, 20], [270 + w, 200, 230 + w * 1.4, 330, 200 + w * 1.6, 420], [190 + w, 300, 150 + w * 0.6, 160, 170, 20], [190, -120, 120, -200, 40, -210]]);
+    fillStroke(g, HAIR, 5); g.strokeStyle = HAIR_HI; g.lineWidth = 8; g.lineCap = 'round'; g.beginPath(); g.moveTo(200, -230); g.quadraticCurveTo(275 + w * 0.5, -120, 250 + w, 120); g.stroke();
+    g.strokeStyle = HAIR_SH; g.lineWidth = 4; g.beginPath(); g.moveTo(170, -200); g.quadraticCurveTo(230, -60, 215 + w * 1.2, 250); g.stroke();
+    path(g, [[-168, -30], [-190, -200, -60, -252, 0, -247], [60, -252, 190, -200, 168, -30], [172, 40, 160, 90, 150, 110], [-150, 110], [-160, 90, -172, 40, -168, -30]]); fillStroke(g, HAIR, 5); return; }
   path(g, [[-178, -30], [-200, -200, -60, -250, 0, -245], [60, -250, 200, -200, 178, -30], [190, 80, 175, 170, 150, 230], [-150, 230], [-175, 170, -190, 80, -178, -30]]);
   fillStroke(g, HAIR, 5);
 }
 function braid(g, o) {
+  if (o.char === 'meghu') return;
   const sw = Math.sin(o.t * 1.3) * 6;
   // braid: overlapping lobes from behind the left ear down over the chest
   for (let i = 0; i < 15; i++) { const k = i / 14, bx = lerp(-150, -172, k) + Math.sin(k * 3 + o.t * 1.3) * 8 + sw * k, by = lerp(170, 700, k), r = lerp(40, 28, k);
@@ -63,7 +74,8 @@ function head(g, o) {
   // ears peeking out
   for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(sx * 152, 40, 20, 32, 0, 0, 7); fillStroke(g, SKIN, 5); }
   // gold stud earrings
-  for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 156, 72, 8, 0, 7); g.fillStyle = o.outfit.trim; g.fill(); }
+  if (o.char === 'meghu') for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 158, 92, 17, 0, 7); g.lineWidth = 6; g.strokeStyle = '#D8DEE6'; g.stroke(); }
+  else for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 156, 72, 8, 0, 7); g.fillStyle = o.outfit.trim; g.fill(); }
   // shadow under the bangs
   g.save(); g.clip(); g.fillStyle = SKIN_SH; g.globalAlpha = 0.5; path(g, [[-160, -60], [-80, -20, 0, -40, 80, -20], [160, -60], [160, -160], [-160, -160]]); g.fill(); g.restore();
 }
@@ -128,6 +140,14 @@ function tears(g, o) {
 
 function bangs(g, o) {
   const sw = Math.sin(o.t * 1.3) * 3;
+  if (o.char === 'meghu') {
+    for (const sx of [-1, 1]) { path(g, [[sx * 130, -100], [sx * 178, -50, sx * 172, 40, sx * 160 + sw, 118], [sx * 150, 60, sx * 146, 0, sx * 128, -70]]); fillStroke(g, HAIR, 5); }
+    path(g, [[-160, -40], [-185, -200, -60, -258, 0, -250], [60, -258, 185, -200, 160, -40], [150, -70, 120, -95, 92, -104], [60, -112, 24, -140, 6, -176 + sw],
+      [-24, -140, -60, -112, -92, -104], [-120, -95, -150, -70, -160, -40]]); fillStroke(g, HAIR, 6);
+    g.strokeStyle = HAIR_HI; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(-110, -200); g.quadraticCurveTo(-40, -238, 20, -232); g.stroke(); g.beginPath(); g.moveTo(50, -228); g.quadraticCurveTo(110, -214, 140, -176); g.stroke();
+    g.lineWidth = 4; g.strokeStyle = HAIR_SH; for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 20, -170); g.quadraticCurveTo(sx * 60, -130, sx * 110, -108); g.stroke(); }
+    g.save(); g.translate(92, -246); g.rotate(0.5); g.beginPath(); g.ellipse(0, 0, 44, 26, 0, 0, 7); fillStroke(g, '#F27BA6', 5); g.strokeStyle = '#C84F80'; g.lineWidth = 3; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 14, -22); g.quadraticCurveTo(i * 14 + 6, 0, i * 14, 22); g.stroke(); } g.restore();
+    return; }
   // side locks in front of the ears
   for (const sx of [-1, 1]) { path(g, [[sx * 128, -90], [sx * 175, -40, sx * 178, 80, sx * 168 + sw, 190], [sx * 150, 150, sx * 140, 40, sx * 122, -60]]); fillStroke(g, HAIR, 5); }
   // crown and swept fringe: parting on her right, tips stop above the brows
@@ -159,14 +179,14 @@ const POSES = {
 };
 
 window.drawLady = (g, o) => {
-  o = Object.assign({ x: 540, y: 700, s: 1, t: 0, expr: 'smile', pose: 'down', full: 0.6, blush: 0.35,
-    outfit: { main: '#7CC8B0', dark: '#4E9C86', trim: '#D9A55B' } }, o);
+  const C = CHARS[o.char] || CHARS.lady; ({ SKIN, SKIN_SH, HAIR, HAIR_HI, HAIR_SH, IRIS_A, IRIS_B, BLUSH } = C);
+  o = Object.assign({ x: 540, y: 700, s: 1, t: 0, expr: 'smile', pose: 'down', full: 0.6, blush: 0.35, outfit: C.outfit }, o);
   const breathe = Math.sin(o.t * 2.2) * 4;
   g.save(); g.translate(o.x, o.y + breathe); g.scale(o.s, o.s);
   hairBack(g, o); body(g, o); braid(g, o);
   const arms = POSES[o.pose](o, o.t);
   g.save(); g.translate(0, -breathe * 0.5 + Math.sin(o.t * 1.1) * 3); g.rotate(Math.sin(o.t * 0.9) * 0.015 + (o.tilt || 0));
-  head(g, o); bindi(g);
+  head(g, o); if (o.char !== 'meghu') bindi(g);
   const e = o.expr, blink = (o.t % 3.7) < 0.12 ? 0.08 : 1;
   const mode = { happy: 'happy', joy: 'happy', shy: 'happy', sleepy: 'closed', eat: 'happy' }[e] || 'open';
   const open = { sad: 0.82, cry: 0.78, determined: 0.9, suspicious: 0.42 }[e] ?? 1;
@@ -174,6 +194,9 @@ window.drawLady = (g, o) => {
   eye(g, o, -1, mode, open * blink); eye(g, o, 1, mode, open * blink);
   brows(g, o, e); if (e !== 'sleepy') blush(g, Object.assign({}, o, { blush: e === 'shy' ? 0.7 : o.blush }));
   mouth(g, o, e); if (e === 'cry' || o.tears) tears(g, o);
+  if (o.char === 'meghu') { g.lineWidth = 8; g.strokeStyle = '#2A1B18'; for (const sx of [-1, 1]) { g.beginPath(); g.arc(sx * 66, 26, 64, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,0.13)'; g.fill();
+      g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 5; g.beginPath(); g.arc(sx * 66, 26, 48, 3.7, 4.4); g.stroke(); g.lineWidth = 8; g.strokeStyle = '#2A1B18'; }
+    g.beginPath(); g.moveTo(-6, 18); g.quadraticCurveTo(0, 8, 6, 18); g.stroke(); for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 130, 20); g.lineTo(sx * 150, 10); g.stroke(); } }
   bangs(g, o);
   if (e === 'sleepy') { g.fillStyle = '#FFFFFF'; g.font = '800 64px Poppins'; g.globalAlpha = 0.9; [['z', 170, -200, 0], ['Z', 220, -270, 0.6], ['Z', 280, -350, 1.2]].forEach(([z, x, y, d]) => { const k = ((o.t + d) % 1.8) / 1.8; g.globalAlpha = Math.sin(k * Math.PI); g.fillText(z, x + k * 20, y - k * 30); }); g.globalAlpha = 1; }
   g.restore();
