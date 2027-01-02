@@ -1,0 +1,686 @@
+{
+ "_about": "Reel 05 funny cut (48 s): the code-drawn anime lady (scenes/lady/lady.js) acting out the creator's 'Monday nunchi diet' voiceover. Voice: audio/reel05_voice_tight.wav (the ElevenLabs file with pauses tightened and 1.18x tempo, 46.4 s), from 0.2 s; every caption line appears on its spoken phrase (line starts found from the pauses). scene/expr/pose/full/item as in reel05_lady.json; stamp = a CANCEL stamp; dial_at = when the scale needle swings.",
+ "meta": {
+  "fps": 30,
+  "total_s": 48.0,
+  "end_card_from_s": 42.5,
+  "voice": "audio/reel05_voice_tight.wav",
+  "voice_offset_s": 0.2
+ },
+ "shots": [
+  {
+   "id": "B1",
+   "t0": 0.0,
+   "t1": 3.75,
+   "scene": "mirror_night",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "chime_smartwatch.mp3",
+     "at": 0.15
+    }
+   ],
+   "day": "Sunday night",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     1.29,
+     2.91
+    ],
+    "lines": [
+     [
+      [
+       "‘రేపటి నుంచి ",
+       "#FFFFFF"
+      ],
+      [
+       "strict diet!’",
+       "#CEA56D"
+      ],
+      [
+       " 😤",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Only salad! 🥗",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B2",
+   "t0": 3.75,
+   "t1": 9.1,
+   "scene": "kitchen_midnight",
+   "expr": "eat",
+   "pose": "plate",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 3.6
+    }
+   ],
+   "day": "Sunday 11:59 PM",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     4.66,
+     6.72
+    ],
+    "lines": [
+     [
+      [
+       "Last ",
+       "#FFFFFF"
+      ],
+      [
+       "biryani",
+       "#CEA56D"
+      ],
+      [
+       "… 🍗",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "diet రేపటి నుంచి కదా! 😋",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "item": "leg"
+  },
+  {
+   "id": "B3",
+   "t0": 9.1,
+   "t1": 14.25,
+   "scene": "alarm_dawn",
+   "expr": "sleepy",
+   "pose": "down",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 8.95
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 10.1
+    }
+   ],
+   "day": "Monday 5:30 AM",
+   "caption": {
+    "y": 350,
+    "size": 88,
+    "line_at": [
+     11.67,
+     13.3
+    ],
+    "lines": [
+     [
+      [
+       "Snooze… 😴",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఇంకో ",
+       "#FFFFFF"
+      ],
+      [
+       "5 నిమిషాలు",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B4",
+   "t0": 14.25,
+   "t1": 17.15,
+   "scene": "office",
+   "expr": "eat",
+   "pose": "snack",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 14.1
+    }
+   ],
+   "day": "Monday · Office",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     14.57,
+     16.03
+    ],
+    "lines": [
+     [
+      [
+       "Office లో ",
+       "#FFFFFF"
+      ],
+      [
+       "samosa",
+       "#CEA56D"
+      ],
+      [
+       " 😋",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "No చెప్పడం తప్పు కదా!",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "item": "samosa"
+  },
+  {
+   "id": "B5",
+   "t0": 17.15,
+   "t1": 20.85,
+   "scene": "window_sunny",
+   "expr": "suspicious",
+   "pose": "peek",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 17.0
+    }
+   ],
+   "day": "Monday 6 PM",
+   "caption": {
+    "y": 350,
+    "size": 70,
+    "line_at": [
+     17.45,
+     19.01
+    ],
+    "lines": [
+     [
+      [
+       "Gym కి వెళ్దాం అనుకున్నా… 🏋️",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "వర్షం వస్తుందేమో",
+       "#CEA56D"
+      ],
+      [
+       " ☀️🤔",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   },
+   "stamp": {
+    "at": 20.44,
+    "text": "CANCEL ❌"
+   }
+  },
+  {
+   "id": "B6",
+   "t0": 20.85,
+   "t1": 23.95,
+   "scene": "phone_night",
+   "expr": "happy",
+   "pose": "phone",
+   "full": 0.75,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 20.7
+    }
+   ],
+   "day": "Monday night",
+   "caption": {
+    "y": 350,
+    "size": 84,
+    "line_at": [
+     21.99,
+     22.91
+    ],
+    "lines": [
+     [
+      [
+       "Biryani ",
+       "#CEA56D"
+      ],
+      [
+       "order 📱🍗",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "Diet రేపటి నుంచి 😌",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B7",
+   "t0": 23.95,
+   "t1": 26.85,
+   "scene": "scale",
+   "expr": "shock",
+   "pose": "down",
+   "full": 0.8,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 23.8
+    },
+    {
+     "file": "heartbeat_beeps.mp3",
+     "at": 25.9
+    }
+   ],
+   "day": "Tuesday",
+   "caption": {
+    "y": 350,
+    "size": 84,
+    "line_at": [
+     24.98,
+     25.9
+    ],
+    "lines": [
+     [
+      [
+       "Weighing machine… 😳",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "+1 kg?! 😱",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   },
+   "dial_at": 25.1
+  },
+  {
+   "id": "B8",
+   "t0": 26.85,
+   "t1": 29.35,
+   "scene": "rain_cry",
+   "expr": "cry",
+   "pose": "wipe",
+   "full": 0.8,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 26.7
+    }
+   ],
+   "day": "Tuesday",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     27.18,
+     28.32
+    ],
+    "lines": [
+     [
+      [
+       "‘నాకు weight ",
+       "#FFFFFF"
+      ],
+      [
+       "తగ్గదు!’",
+       "#CEA56D"
+      ],
+      [
+       " 😭",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "ఇది నా body problem!",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B9",
+   "t0": 29.35,
+   "t1": 32.2,
+   "scene": "amma",
+   "expr": "sad",
+   "pose": "down",
+   "full": 0.8,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 29.2
+    }
+   ],
+   "day": "అమ్మ 🍚",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     30.27,
+     31.2
+    ],
+    "lines": [
+     [
+      [
+       "‘ఇంకా కొంచెం ",
+       "#FFFFFF"
+      ],
+      [
+       "తిను రా,",
+       "#CEA56D"
+      ]
+     ],
+     [
+      [
+       "చిక్కిపోయావ్’ 😅",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B10",
+   "t0": 32.2,
+   "t1": 35.05,
+   "scene": "calendar",
+   "expr": "shy",
+   "pose": "shy",
+   "full": 0.8,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 32.05
+    }
+   ],
+   "caption": {
+    "y": 340,
+    "size": 76,
+    "line_at": [
+     32.45,
+     33.8
+    ],
+    "lines": [
+     [
+      [
+       "నిజం చెప్పాలంటే… 🙈",
+       "#FFFFFF"
+      ]
+     ],
+     [
+      [
+       "నేను కూడా ఇలానే ఉండేదాన్ని",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B11",
+   "t0": 35.05,
+   "t1": 36.95,
+   "scene": "calendar",
+   "expr": "determined",
+   "pose": "fists",
+   "full": 0.7,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 34.9
+    }
+   ],
+   "caption": {
+    "y": 340,
+    "size": 80,
+    "line_at": [
+     35.36
+    ],
+    "lines": [
+     [
+      [
+       "Monday కోసం ",
+       "#FFFFFF"
+      ],
+      [
+       "wait ఆపేశా ✋",
+       "#CEA56D"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B12",
+   "t0": 36.95,
+   "t1": 40.1,
+   "scene": "terrace",
+   "expr": "smile",
+   "pose": "down",
+   "full": 0.45,
+   "fx": [],
+   "sfx": [
+    {
+     "file": "whoosh.mp3",
+     "at": 36.8
+    }
+   ],
+   "day": "Day 1 = ఈ రోజే",
+   "caption": {
+    "y": 350,
+    "size": 80,
+    "line_at": [
+     37.18,
+     38.83
+    ],
+    "lines": [
+     [
+      [
+       "Day 1 = ",
+       "#FFFFFF"
+      ],
+      [
+       "ఈ రోజే",
+       "#CEA56D"
+      ]
+     ],
+     [
+      [
+       "చిన్న walk తో start 🚶‍♀️",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B13",
+   "t0": 40.1,
+   "t1": 42.5,
+   "scene": "sparkle",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 40.15
+    }
+   ],
+   "caption": {
+    "y": 350,
+    "size": 92,
+    "line_at": [
+     40.34
+    ],
+    "lines": [
+     [
+      [
+       "ఇప్పుడు ",
+       "#FFFFFF"
+      ],
+      [
+       "82 → 50 kg",
+       "#CEA56D"
+      ],
+      [
+       " 💜",
+       "#FFFFFF"
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "id": "END",
+   "t0": 42.5,
+   "t1": 48.0,
+   "scene": "sparkle",
+   "expr": "joy",
+   "pose": "cheer",
+   "full": 0.05,
+   "fx": [
+    "sparkles"
+   ],
+   "sfx": [
+    {
+     "file": "sparkle_reveal.mp3",
+     "at": 44.88
+    }
+   ],
+   "end": {
+    "lines": [
+     {
+      "at": 0.1,
+      "y": 760,
+      "size": 62,
+      "parts": [
+       [
+        "‘Monday నుంచి diet’ అనే",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 0.29,
+      "y": 880,
+      "size": 86,
+      "pop": true,
+      "parts": [
+       [
+        "friend ని ",
+        "#FFFFFF"
+       ],
+       [
+        "TAG",
+        "#CEA56D"
+       ],
+       [
+        " చెయ్యి 😂",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 1.2,
+      "y": 1000,
+      "size": 54,
+      "parts": [
+       [
+        "🔁 Share చెయ్యి",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 2.38,
+      "y": 1150,
+      "size": 72,
+      "pop": true,
+      "parts": [
+       [
+        "Follow ",
+        "#FFFFFF"
+       ],
+       [
+        "చెయ్యటం మర్చిపోకు",
+        "#CEA56D"
+       ]
+      ]
+     },
+     {
+      "at": 3.3,
+      "y": 1265,
+      "size": 96,
+      "pop": true,
+      "parts": [
+       [
+        "బిగిలు! 😎💜",
+        "#FFFFFF"
+       ]
+      ]
+     },
+     {
+      "at": 3.7,
+      "y": 1390,
+      "size": 46,
+      "parts": [
+       [
+        "@the.unfiltered.evolution",
+        "#FFFFFF"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -72,7 +72,7 @@ function blush(g, o) { const a = o.blush ?? 0.35; for (const sx of [-1, 1]) { co
   g.strokeStyle = 'rgba(200,80,90,' + a + ')'; g.lineWidth = 3; for (const sx of [-1, 1]) for (let i = 0; i < 3; i++) { g.beginPath(); g.moveTo(sx * (72 + i * 14), 90); g.lineTo(sx * (66 + i * 14), 100); g.stroke(); } }
 
 function eye(g, o, sx, mode, open) {
-  const cx = sx * 64, cy = 26;
+  const cx = sx * 64, cy = 26, look = (o.look || 0) * sx, ps = o.pupil || 1;
   g.save(); g.translate(cx, cy); if (sx < 0) g.scale(-1, 1);
   if (mode === 'happy') { g.lineWidth = 9; g.strokeStyle = LINE; g.lineCap = 'round'; g.beginPath(); g.moveTo(-40, 8); g.quadraticCurveTo(0, -34, 40, 8); g.stroke(); g.restore(); return; }
   if (mode === 'closed') { g.lineWidth = 8; g.strokeStyle = LINE; g.lineCap = 'round'; g.beginPath(); g.moveTo(-40, 0); g.quadraticCurveTo(0, 22, 40, 0); g.stroke();
@@ -81,8 +81,8 @@ function eye(g, o, sx, mode, open) {
   g.save(); g.beginPath(); g.ellipse(0, 4, 40, 48, 0, 0, 7); g.clip();
   g.fillStyle = '#FFFDFB'; g.fillRect(-45, -50, 90, 110);
   const ig = g.createLinearGradient(0, -40, 0, 46); ig.addColorStop(0, IRIS_B); ig.addColorStop(1, IRIS_A); g.fillStyle = ig;
-  g.beginPath(); g.ellipse(-2, 10, 30, 40, 0, 0, 7); g.fill(); g.fillStyle = '#1A0A05'; g.beginPath(); g.ellipse(-2, 12, 14, 20, 0, 0, 7); g.fill();
-  g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(10, -8, 11, 13, 0, 0, 7); g.fill(); g.beginPath(); g.arc(-14, 28, 6, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(-2 + look, 10, 30 * ps, 40 * ps, 0, 0, 7); g.fill(); g.fillStyle = '#1A0A05'; g.beginPath(); g.ellipse(-2 + look, 12, 14 * ps, 20 * ps, 0, 0, 7); g.fill();
+  g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(10 + look, -8, 11 * ps, 13 * ps, 0, 0, 7); g.fill(); g.beginPath(); g.arc(-14 + look, 28, 6 * ps, 0, 7); g.fill();
   g.fillStyle = 'rgba(255,220,180,0.55)'; g.beginPath(); g.ellipse(-2, 36, 18, 8, 0, 0, 7); g.fill();
   // upper lid closes from the top
   const ly = lerp(56, -46, lid); g.fillStyle = SKIN; g.fillRect(-46, -60, 92, ly + 60);
@@ -96,15 +96,20 @@ function eye(g, o, sx, mode, open) {
 const clamp01 = x => Math.min(1, Math.max(0, x));
 
 function brows(g, o, kind) {
-  const tilt = { sad: -14, cry: -18, determined: 12, sleepy: -4, shy: -8 }[kind] ?? 0, lift = { happy: -8, joy: -10, sad: 2, cry: 0 }[kind] ?? 0;
+  const tilt = { sad: -14, cry: -18, determined: 12, sleepy: -4, shy: -8, shock: -6, suspicious: 10 }[kind] ?? 0, lift = { happy: -8, joy: -10, sad: 2, cry: 0, shock: -26, eat: -8 }[kind] ?? 0;
   g.lineCap = 'round'; g.lineWidth = 9; g.strokeStyle = HAIR;
-  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(sx * 24, -44 + lift + tilt); g.quadraticCurveTo(sx * 64, -62 + lift, sx * 100, -46 + lift - tilt * 0.3); g.stroke(); }
+  for (const sx of [-1, 1]) { const up = kind === 'suspicious' && sx > 0 ? -22 : 0; g.beginPath(); g.moveTo(sx * 24, -44 + lift + tilt + up); g.quadraticCurveTo(sx * 64, -62 + lift + up, sx * 100, -46 + lift - tilt * 0.3 + up); g.stroke(); }
 }
 
 function mouth(g, o, kind) {
   g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = LINE; g.lineWidth = 6; const y = 122;
   if (kind === 'joy' || kind === 'happy') { path(g, [[-34, y - 6], [0, y + 46, 34, y - 6], [0, y + 2, -34, y - 6]]); fillStroke(g, '#8E2F3A', 5);
     g.fillStyle = '#E0707A'; g.beginPath(); g.ellipse(0, y + 24, 16, 8, 0, 0, 7); g.fill(); return; }
+  if (kind === 'shock') { g.beginPath(); g.ellipse(0, y + 14, 24, 34, 0, 0, 7); fillStroke(g, '#8E2F3A', 5); return; }
+  if (kind === 'eat') { const ch = Math.sin(o.t * 14) * 4; g.beginPath(); g.moveTo(-22, y + 4); g.quadraticCurveTo(0, y + 14 + ch, 24, y + 2); g.stroke();
+    g.fillStyle = 'rgba(224,169,130,1)'; g.beginPath(); g.ellipse(58, 100, 30 + ch, 26 + ch, 0, 0, 7); g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgba(201,139,102,0.9)'; g.beginPath(); g.arc(58, 100, 28 + ch, 0.2, 1.6); g.stroke();
+    g.fillStyle = '#F2D28B'; for (const [x, yy] of [[30, y + 22], [-10, y + 26]]) { g.beginPath(); g.ellipse(x, yy, 5, 3, 0.5, 0, 7); g.fill(); } return; }
+  if (kind === 'suspicious') { g.beginPath(); g.moveTo(-24, y + 6); g.quadraticCurveTo(4, y + 4, 26, y - 6); g.stroke(); return; }
   if (kind === 'sleepy') { g.beginPath(); g.ellipse(0, y + 6, 14, 20 + 4 * Math.sin(o.t * 2), 0, 0, 7); fillStroke(g, '#8E2F3A', 5); return; }
   if (kind === 'cry') { g.beginPath(); g.moveTo(-30, y + 12); for (let i = 0; i <= 6; i++) g.lineTo(-30 + i * 10, y + 6 + (i % 2 ? -6 : 4)); g.stroke(); return; }
   if (kind === 'sad') { g.beginPath(); g.moveTo(-24, y + 10); g.quadraticCurveTo(0, y - 6, 24, y + 10); g.stroke(); return; }
@@ -147,6 +152,9 @@ const POSES = {
   wipe: (o, t) => [['L', [-262, 330], [-300, 660], [-290, 980]], ['R', [262, 330], [250, 470], [104, 104 + Math.sin(t * 6) * 10]]],
   shy: (o, t) => [['R', [262, 330], [210, 380], [66, 30]], ['L', [-262, 330], [-210, 380], [-66, 30]]],
   cheer: (o, t) => [['R', [262, 320], [330, 90], [300, -140 + Math.sin(t * 8) * 12]], ['L', [-262, 320], [-330, 90], [-300, -140 + Math.cos(t * 8) * 12]]],
+  snack: (o, t) => [['L', [-262, 330], [-300, 660], [-290, 980]], ['R', [262, 330], [270, 520], [76, 170 + Math.sin(t * 7) * 8]]],
+  plate: (o, t) => [['L', [-262, 330], [-250, 520], [-150, 470]], ['R', [262, 330], [270, 520], [76, 170 + Math.sin(t * 7) * 8]]],
+  peek: (o, t) => [['L', [-262, 330], [-300, 660], [-290, 980]], ['R', [262, 330], [300, 160], [150, -70]]],
   fists: (o, t) => [['R', [250, 330], [280, 580], [170, 380]], ['L', [-250, 330], [-280, 580], [-170, 380]]],
 };
 
@@ -160,8 +168,9 @@ window.drawLady = (g, o) => {
   g.save(); g.translate(0, -breathe * 0.5 + Math.sin(o.t * 1.1) * 3); g.rotate(Math.sin(o.t * 0.9) * 0.015 + (o.tilt || 0));
   head(g, o); bindi(g);
   const e = o.expr, blink = (o.t % 3.7) < 0.12 ? 0.08 : 1;
-  const mode = { happy: 'happy', joy: 'happy', shy: 'happy', sleepy: 'closed' }[e] || 'open';
-  const open = { sad: 0.82, cry: 0.78, determined: 0.9 }[e] ?? 1;
+  const mode = { happy: 'happy', joy: 'happy', shy: 'happy', sleepy: 'closed', eat: 'happy' }[e] || 'open';
+  const open = { sad: 0.82, cry: 0.78, determined: 0.9, suspicious: 0.42 }[e] ?? 1;
+  o.look = o.look ?? { suspicious: 16 }[e] ?? 0; o.pupil = o.pupil ?? { shock: 0.55 }[e] ?? 1;
   eye(g, o, -1, mode, open * blink); eye(g, o, 1, mode, open * blink);
   brows(g, o, e); if (e !== 'sleepy') blush(g, Object.assign({}, o, { blush: e === 'shy' ? 0.7 : o.blush }));
   mouth(g, o, e); if (e === 'cry' || o.tears) tears(g, o);
@@ -169,6 +178,13 @@ window.drawLady = (g, o) => {
   if (e === 'sleepy') { g.fillStyle = '#FFFFFF'; g.font = '800 64px Poppins'; g.globalAlpha = 0.9; [['z', 170, -200, 0], ['Z', 220, -270, 0.6], ['Z', 280, -350, 1.2]].forEach(([z, x, y, d]) => { const k = ((o.t + d) % 1.8) / 1.8; g.globalAlpha = Math.sin(k * Math.PI); g.fillText(z, x + k * 20, y - k * 30); }); g.globalAlpha = 1; }
   g.restore();
   for (const [side, sh, el, hand] of arms) arm(g, o, side, sh, el, hand);
+  const hand = o.pose === 'snack' || o.pose === 'plate' ? [76, 150 + Math.sin(o.t * 7) * 8] : null;
+  if (o.pose === 'plate') { g.save(); g.translate(-150, 430); g.beginPath(); g.ellipse(0, 0, 170, 55, 0, 0, 7); fillStroke(g, '#F4F4F2', 6); g.beginPath(); g.ellipse(0, -10, 120, 60, 0, Math.PI, 0); fillStroke(g, '#F2B25C', 5);
+    g.fillStyle = '#FFF3D0'; for (let i = 0; i < 26; i++) { g.beginPath(); g.ellipse(-95 + (i * 37) % 190, -20 - (i * 23) % 50, 7, 3, i, 0, 7); g.fill(); } g.fillStyle = '#4E8F5A'; g.beginPath(); g.arc(40, -50, 10, 0, 7); g.fill(); g.restore();
+    arm(g, o, 'L', [-262, 330], [-250, 520], [-150, 470]); }
+  if (hand && o.item === 'leg') { g.font = '130px "Noto Color Emoji"'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.save(); g.translate(hand[0] + 20, hand[1] - 40); g.rotate(-0.3); g.font = '100px "Noto Color Emoji"'; g.fillText('🍗', 0, 0); g.restore(); }
+  if (hand && o.item === 'samosa') { g.save(); g.translate(hand[0] + 30, hand[1] - 10); g.rotate(0.5); g.scale(0.62, 0.62); path(g, [[0, -80], [75, 55], [-75, 55]]); fillStroke(g, '#E0A448', 6); g.strokeStyle = '#B87A2A'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -60); g.lineTo(-20, 40); g.stroke(); g.restore(); }
+  if (hand) { g.beginPath(); g.ellipse(hand[0], hand[1] + 20, 40, 34, -0.4, 0, 7); fillStroke(g, SKIN, 5); }
   if (o.pose === 'phone') { const hy = 470 + Math.sin(o.t * 2) * 6;
     arm(g, o, 'R', [262, 330], [300, 660], [170, hy + 40], false);
     g.save(); g.translate(150, hy - 90); g.rotate(-0.12); g.beginPath(); g.roundRect(-70, -120, 140, 240, 22); fillStroke(g, '#2B2B38', 6);
