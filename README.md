@@ -14,6 +14,7 @@ Code-made 3D vertical reels (1080×1920, 30 fps) for the Instagram page **@the.u
 | **08: Day 1** (49 s, voiceover, second anime girl) | Done: `final/reel08_day1.mp4`. | `script/reel08_day1.md`, `config/reel08_*.json`, `scenes/reel08/`, `scenes/lady/` |
 | **09: Day 2** (43 s, voiceover, creator image + drawn girl) | Done: `final/reel09_day2.mp4`. | `script/reel09_day2.md`, `config/reel09_*.json`, `scenes/reel09/`, `scenes/lady/` |
 | **10: Day 3** (45 s, voiceover, creator image + drawn girl) | Done: `final/reel10_day3.mp4`. | `script/reel10_day3.md`, `config/reel10_*.json`, `scenes/reel10/`, `scenes/lady/` |
+| **11: Day 4** (45 s, voiceover, creator image + drawn girl) | Done: `final/reel11_day4.mp4`. | `script/reel11_day4.md`, `config/reel11_*.json`, `scenes/reel11/` |
 
 ## Rules
 - `config/STYLE.md`: camera, light, palette, caption and audio rules measured from two reference reels.
