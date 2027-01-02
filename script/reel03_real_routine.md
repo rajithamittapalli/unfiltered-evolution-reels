@@ -1,4 +1,4 @@
-# Reel 03: "82 → 50 kg, my real routine" (DRAFT, awaiting approval)
+# Reel 03: "82 → 50 kg, my real routine" (approved 2 Jan 2027)
 **Page:** @the.unfiltered.evolution · **Format:** 1080×1920, 30 fps · **Length:** about 17 s (14.5 s story + 3 s end card)
 **Built like:** Reel 02's 15 s cut (the best performer: 1,172 views in its first day). Short, one hook in the first second, a text panel, a follow end card.
 **Look:** the same girl, from the existing stills in `assets/stills/` (no credits).
@@ -46,3 +46,8 @@ Workout: treadmill + dumbbells + strength training
 
 ## Cover
 The hook frame at 0.5 s: "82 kg → 50 kg 😳".
+
+## As built
+- `final/reel03_music_bed.mp4`: 17.5 s, music and SFX at -18 LUFS so a voice recorded on top stays clear. Rebuild with a voice file: `python3 scenes/reel03/mix_audio.py renders/reel03_silent.mp4 final/reel03_with_voice.mp4 voice.m4a`.
+- No spoken-word subtitles, because the voice timing is the creator's. The top captions and the meal list carry the message for viewers with sound off.
+- Shot 4's caption sits low (y 1480) so it does not cover her face.
